@@ -68,3 +68,6 @@ Follow @dipapantulis, 1 pertanyaan 1 animasi tiap Selasa, Kamis & Sabtu ✏️
 **Tag YouTube (kolom tag):** sesar lembang, gempa bandung, patahan lembang, mitigasi gempa, geologi bandung, fakta unik, animasi edukasi
 
 Catatan: TikTok: aktifkan label konten AI (VO ElevenLabs). Caption hanya memuat isi narasi dan tabel fakta. Tidak ada klaim tentang kapan atau seberapa besar gempa berikutnya. Jawaban Cta (langkah saat gempa) sengaja tidak dibocorkan.
+
+## Sumber foto
+- `public/SesarLembang/tebing.webp` (1200x546): tebing di kawasan Lembang, kiriman Ganjar (26 Nov 2026); bagian bawah dipotong untuk membuang cap tanggal kamera. Sumber: https://id.wikipedia.org/wiki/Sesar_Lembang. Lisensi: belum dicek (cek halaman berkas fotonya di Wikipedia/Commons untuk lisensi dan pembuat sebelum tayang). Keterangan asli foto belum diperiksa; pastikan benar menunjukkan gawir Sesar Lembang sebelum diberi label itu.
