@@ -32,6 +32,7 @@
     "lint": "eslint src && tsc && node scripts/check-videos.mjs && node scripts/lint-props.mjs",
     "cast:export": "node scripts/export-cast-pack.mjs",
     "video:new": "node scripts/new-short.mjs",
+    "foto:ambil": "node scripts/foto-ambil.mjs",
     "video:check": "node scripts/check-videos.mjs && node scripts/lint-props.mjs"
   }
 }

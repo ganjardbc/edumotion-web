@@ -110,6 +110,15 @@ for (const v of videos) {
       }
     }
 
+    // Foto (FotoPin) wajib tercatat di "Sumber foto" pada script.md; ambil lewat `npm run foto:ambil`.
+    const naskahFoto = existsSync(join(dir, "script.md")) ? readFileSync(join(dir, "script.md"), "utf8") : "";
+    for (const sc of scenes) {
+      const f = join(dir, `views/${sc.id}.tsx`);
+      if (!existsSync(f)) continue;
+      for (const m of readFileSync(f, "utf8").matchAll(/berkas="([^"]+)"/g))
+        if (!naskahFoto.includes(m[1])) warnings.push(`src/videos/${v}: views/${sc.id}.tsx memakai foto ${m[1]} yang tidak tercatat di "Sumber foto" script.md`);
+    }
+
     // Kunci: scene layar penuh tanpa karakter untuk poin terpenting; hemat, pendek, dan benar-benar tanpa karakter.
     const kunci = scenes.filter((sc) => /^Kunci\d*$/.test(sc.id));
     if (kunci.length > MAX_KUNCI) err(v, `${kunci.length} scene Kunci (maksimal ${MAX_KUNCI} per video)`);

@@ -11,6 +11,7 @@ Remotion 4 (rspack), React 19, TypeScript, ElevenLabs untuk voice over. Tema Dar
 - `npm run lint`: `eslint src && tsc && check-videos && lint-props` (jalankan sebelum menyatakan selesai)
 - `npm run cast:export`: ekspor paket cast (SVG master, parts, manifest) ke `design-references/tako_cast/`
 - `npm run build`: bundle
+- `npm run foto:ambil -- <Nama> (<url> | --cari "kata" [--pilih n]) [--nama x]`: ambil foto dari internet ke `public/<Nama>/` (webp ≤1200 px), catat sumber di `script.md`, cetak potongan `<FotoPin>`. Bawaan hanya sumber berlisensi bebas (Wikimedia Commons, Unsplash, Pexels, Pixabay, NASA); url lain butuh `--paham-risiko`. `check-videos` memperingatkan foto yang tidak tercatat di "Sumber foto".
 
 ## Format video (disepakati)
 - Kanvas **1080×1920 (9:16), 30 fps**. Durasi 30–120 detik; durasi adegan mengikuti audio VO.
