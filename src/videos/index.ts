@@ -19,6 +19,10 @@ import { VIDEO as TsunamiTerjadi } from "./TsunamiTerjadi";
 import { VIDEO as BadakJawaTinggal } from "./BadakJawaTinggal";
 import { VIDEO as BadakJawaLangka } from "./BadakJawaLangka";
 import { VIDEO as BadakKrakatau } from "./BadakKrakatau";
+import { VIDEO as KenapaLembangDingin } from "./KenapaLembangDingin";
+import { VIDEO as TeropongBintangLembang } from "./TeropongBintangLembang";
+import { VIDEO as TangkubanParahuPerahu } from "./TangkubanParahuPerahu";
+import { VIDEO as SesarLembang } from "./SesarLembang";
 // @videos:imports
 
 import type { VideoEntry } from "./_shared/video";
@@ -44,5 +48,9 @@ export const VIDEOS: ReadonlyArray<VideoEntry> = [
   BadakJawaTinggal,
   BadakJawaLangka,
   BadakKrakatau,
+  KenapaLembangDingin,
+  TeropongBintangLembang,
+  TangkubanParahuPerahu,
+  SesarLembang,
   // @videos:list
 ];
