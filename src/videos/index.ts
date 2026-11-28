@@ -24,6 +24,7 @@ import { VIDEO as TeropongBintangLembang } from "./TeropongBintangLembang";
 import { VIDEO as TangkubanParahuPerahu } from "./TangkubanParahuPerahu";
 import { VIDEO as SesarLembang } from "./SesarLembang";
 import { VIDEO as BulanBersinar } from "./BulanBersinar";
+import { VIDEO as RelKeretaDipasang } from "./RelKeretaDipasang";
 // @videos:imports
 
 import type { VideoEntry } from "./_shared/video";
@@ -54,5 +55,6 @@ export const VIDEOS: ReadonlyArray<VideoEntry> = [
   TangkubanParahuPerahu,
   SesarLembang,
   BulanBersinar,
+  RelKeretaDipasang,
   // @videos:list
 ];
