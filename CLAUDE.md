@@ -1,7 +1,7 @@
 # edumotion-web
 
 Proyek Remotion untuk akun animasi 2D edukasi di Instagram dan TikTok (video pendek 30–120 detik, vertikal).
-Pemilik: Ganjar (Coderium). Konsep utama: **video narator** (satu suara narator menjelaskan). Tema visual dipilih per video: **kertas berpetak** (stickman Ganjar sebagai pembawa bila diminta) atau **Dark Chalk** (papan tulis kapur). **Tidak ada tema bawaan dan tidak ada karakter bawaan** (lihat "Pemilihan tema dan karakter"). Tako dan 18 karakter cast tetap ada di kode; Tako tidak tampil lagi di video. Proyek masih lokal.
+Pemilik: Ganjar (Coderium). Konsep utama: **video narator** (satu suara narator menjelaskan) dengan **pendekatan storytelling** (lihat "Metodologi cerita"). Arah visual sejak 28 Nov 2026: **Paper-cut 3D** dengan penanda papan tulis (lihat "Arah visual dan branding"); tema lama (**kertas berpetak**, **Dark Chalk**) tetap ada untuk video lama atau bila Ganjar memintanya. **Tidak ada karakter bawaan** (lihat "Pemilihan tema dan karakter"). Tako dan 18 karakter cast tetap ada di kode; Tako tidak tampil lagi di video. Proyek masih lokal.
 
 Ringkasan untuk agent lain (Codex, Pi, Antigravity, dll.): [AGENTS.md](AGENTS.md). Skill proyek ada di `.agents/skills/`; `.claude/skills/` hanya symlink ke sana.
 
@@ -17,11 +17,12 @@ Remotion 4 (rspack), React 19, TypeScript, ElevenLabs untuk voice over. Tema Dar
 - Kanvas **1080×1920 (9:16), 30 fps**. Durasi 30–120 detik; durasi adegan mengikuti audio VO.
 - Animasi hanya bergantung pada `useCurrentFrame()`. Tidak ada `setTimeout`, CSS animation, atau `Math.random()` tanpa seed.
 - Satu ide per video. **Format baru (disampaikan Ganjar 13 Nov 2026):** tanpa tebak-tebakan. Struktur: **Hook (satu pertanyaan 5W1H: kenapa/bagaimana/apa/siapa/kapan/di mana) → Penjelasan (langsung menjawab) → Payoff → Cta**. Payoff dan Cta dianggap tetap sampai Ganjar menyatakan lain. Scaffold video baru dengan `--scenes Hook,Explain1,Explain2,Payoff,Cta`. Video lama (`EsBatuMengapung`, `DinosaurusPunah`, dan empat video narator awal) masih memakai Setup dan Twist; ubah hanya bila Ganjar memintanya.
-- Hook maksimal 6 kata dan harus muncul di 3 detik pertama.
+- Hook maksimal 6 kata dan harus muncul di 3 detik pertama. Pada video bercerita, Hook tetap satu pertanyaan 5W1H di depan, sebelum kerangka cerita mulai ("Dahulu…", "Bayangkan…").
+- **Kerangka cerita** dipilih per topik: lihat "Metodologi cerita" di bawah dan skill `edumotion-naskah`.
 - Lima faktor tonton yang dijaga: rasa penasaran (curiosity gap), keterhubungan (relatable), kejutan visual, alur cerita bergerak, payoff yang memuaskan.
 - Caption tersinkron dengan VO, maksimal 2 baris. Teks penting di dalam safe zone: atas 220, bawah 480, kiri 64, kanan 160 px.
 - **Narator (konsep utama, diputuskan Ganjar 11 Nov 2026):** semua kalimat dibawakan satu narator (`who: "narator"`). Bila Ganjar meminta tokoh, pembawa (stickman Ganjar) atau cast tampil di layar sebagai pemeran yang bereaksi (berpikir, kaget, senang), tidak berbicara.
-- **Pemilihan tema dan karakter (diputuskan Ganjar 12 Nov 2026, wajib):** (1) Tema dipilih per video dan tidak punya bawaan: **tanyakan ke Ganjar bila permintaannya belum menyebut tema** (kertas berpetak atau Dark Chalk). `video:new` menolak berjalan tanpa `--tema`. (2) **Karakter di layar bukan bawaan**: video dibuat tanpa tokoh kecuali Ganjar memintanya; Hook, Twist, Payoff, dan Cta lalu berupa gambar atau objek beranimasi. Bila diminta, ikuti aturan pembawa di bawah.
+- **Pemilihan tema dan karakter (diputuskan Ganjar 12 Nov 2026, wajib):** (1) Tema dipilih per video lewat `--tema` (`video:new` menolak berjalan tanpa itu). **Sejak 28 Nov 2026 bawaan untuk video baru adalah `paper-cut-3d`** (keputusan Ganjar, lihat "Arah visual dan branding"); pakai `kertas` atau `dark-chalk` hanya bila Ganjar menyebutnya. Bila ragu apakah permintaan menginginkan tema lain, tanyakan. (2) **Karakter di layar bukan bawaan**: video dibuat tanpa tokoh kecuali Ganjar memintanya; Hook, Twist, Payoff, dan Cta lalu berupa gambar atau objek beranimasi. Bila diminta, ikuti aturan pembawa di bawah.
 - **Bahasa:** Indonesia yang mudah dipahami. Kalimat pendek (sekitar 12 kata), satu gagasan per kalimat, kata sehari-hari, menyapa penonton "kamu". Istilah ilmiah hanya bila perlu dan langsung dijelaskan ("mitokondria, yaitu pabrik energi kecil di dalam sel"). Hindari kata serapan yang berat ("dihamburkan" → "disebarkan"). Fokus pada penjelasan, bukan lelucon.
 - **Twist (format lama, tidak dipakai untuk video baru sejak 13 Nov 2026):** narator menyebut tebakan umum yang keliru di Setup, lalu mengoreksinya di Twist. Video baru langsung menjelaskan setelah Hook.
 - **Format stickman (diputuskan Ganjar 12 Nov 2026; berlaku untuk tema kertas berpetak):**
@@ -32,6 +33,35 @@ Remotion 4 (rspack), React 19, TypeScript, ElevenLabs untuk voice over. Tema Dar
   - **Gambar terus maju:** gambar utama berganti atau bertambah paling lambat tiap sekitar 2,5 detik, dengan jeda tenang setelah aksi.
 - **SFX hemat:** paling banyak satu cue per scene dan empat per video, pengulangan (`times`) paling banyak empat. Pakai hanya di momen penting (Hook, Twist, Payoff). Tanpa `whoosh` di tiap pergantian scene.
 
+## Metodologi cerita (storytelling; disepakati Ganjar, 27–28 Nov 2026)
+Dasar: data Instagram 27 Nov 2026 menunjukkan jangkauan berjalan tetapi follow dan interaksi hampir nol, dan penonton hilang di detik 3–6. Isi video cukup; yang lemah adalah **hook dan alasan untuk follow**. Karena itu video dibangun sebagai cerita, bukan daftar fakta. Konsep "kelas, murid, dan PR" **ditahan** oleh Ganjar (28 Nov 2026): jangan dimasukkan ke naskah, bio, atau visual sampai Ganjar membukanya lagi.
+
+**Pilih kerangka menurut jenis topik** (usulkan satu ke Ganjar bersama naskah):
+| Kerangka | Cocok untuk | Bentuk |
+|---|---|---|
+| **ABT** (And, But, Therefore; Randy Olson) | sains dan mitos ("apa benar…?") | Hal yang dipercaya (And) → tapi ternyata (But) → karena itu (Therefore) |
+| **Story Spine** (Kenn Adams; dipopulerkan Pixar) | tokoh, sejarah, legenda | Dahulu → Setiap hari → Sampai suatu hari → Karena itu → Karena itu → Akhirnya → Sejak itu |
+| **Pengandaian** (orang kedua) | fenomena yang bisa "dialami" penonton | "Bayangkan kamu…" → kejadian → pertanyaan "apa benar?" → jawaban |
+| **Legenda vs sains** (dua dunia) | legenda yang punya penjelasan alam | Ceritakan legenda dulu, lalu "Tapi" → penjelasan sains, lalu keduanya disandingkan. Isi sekitar 60% sains dan 40% legenda: akun ini akun fakta sains |
+
+**Aturan umum:**
+1. Hook (satu pertanyaan 5W1H, ≤6 kata, 3 detik pertama) mendahului kerangka; cerita dulu, konsep sains menyusul.
+2. Penonton ("kamu") atau tokoh menjadi pusat cerita, bukan daftar istilah. Satu tokoh, satu masalah.
+3. Gambar utama berganti sekitar tiap 2 detik (boleh 1,5–2,5); tiap pergantian membawa informasi baru.
+4. **Alasan follow di detik 20–25**: satu kalimat pendek yang menjanjikan bagian lanjutan atau seri ("Follow untuk legenda berikutnya"), ditambah tag kecil `@dipapantulis` di sudut. Seri diberi nomor bila memungkinkan.
+5. Cta berupa pertanyaan tentang penonton yang mengundang komentar; tulis juga pertanyaan itu di caption dan sematkan satu komentar. Satu format berulang mingguan ("mitos atau fakta") boleh dicoba.
+6. Referensi ilmiah singkat ditulis di caption, bukan di narasi.
+
+**Kejujuran dan sumber (wajib):**
+- Legenda diawali "konon"; versinya banyak, jadi pilih alur yang bersumber dan buang detail gelap atau sensitif.
+- Klaim ilmiah yang belum pasti ditulis "diduga" atau "kemungkinan"; jangan dijadikan fakta demi alur cerita.
+- Angka yang berbeda antar sumber (mis. umur letusan) tidak disebut.
+- Tafsiran seperti "legenda adalah ingatan leluhur" hanya boleh sebagai pertanyaan, bukan pernyataan.
+- Klaim dari sumber sekunder (artikel, Wikipedia) dicek ke makalah atau lembaga aslinya sebelum produksi; tandai "belum terverifikasi" bila belum.
+- Skenario pengandaian tidak boleh menambah fakta yang tidak ada di sumber (mis. waktu kematian, urutan kejadian).
+
+**Mengukur** (per video, di `README.md` video): retensi di detik 6, komentar, share, save, follower baru. Bandingkan dengan dasar 27 Nov 2026 (lihat "Identitas akun"). Catat apa yang diubah di tiap video (kerangka, gaya visual, alasan follow) supaya hasilnya bisa dibaca; mengubah banyak hal sekaligus membuat sebabnya kabur. Acuan akun yang tumbuh cepat dengan cerita (mindtrap.id) hanya contoh format; ada bias penyintas dan faktor yang tidak terlihat.
+
 ## Visual penjelas (disepakati Ganjar, 12 Nov 2026)
 Masalah yang dihindari: gambar jelek, tata letak berantakan, visual tidak nyambung dengan narasi.
 - **Brief visual dulu.** Tiap scene di `script.md` punya kolom Pola, Objek utama, Label (paling banyak 3, tiap label paling banyak 3 kata), dan "kata kunci → aksi". Brief disetujui Ganjar bersama naskah, sebelum ada kode.
@@ -40,6 +70,14 @@ Masalah yang dihindari: gambar jelek, tata letak berantakan, visual tidak nyambu
 - **Kunci (frame layar penuh):** untuk poin terpenting video, buat scene tersendiri dengan id `Kunci` (segment `explain`, boleh `Kunci2`), bukan lapisan di atas scene lain. Kalimat kuncinya dipisah menjadi baris/scene sendiri di `scenes.ts`. View memakai pola `Kunci` dari `src/explainers/pola` (judul paling banyak 6 kata dengan satu kata disorot, satu gambar besar yang boleh beranimasi, keterangan pendek, `warna` untuk keluarga warna latar, mis. merah untuk panas), layar penuh tanpa karakter dan tanpa Pembawa. Paling banyak 2 per video. Contoh: `src/videos/BateraiCepatHabis/views/Kunci.tsx`. Mekanisme cutaway lama (field `cutaway` di `scenes.ts`) sudah dihapus.
 - **Objek (props):** status di registry `antre` → `draf` → `disetujui`. Konsep sulit digambar dari acuan (`design-references/props/<id>.*`). Hanya Ganjar yang mengubah status ke `disetujui`.
 - **Gerbang storyboard:** setelah `views/` ditulis, render `<Nama>-Storyboard`, lihat gambarnya, perbaiki, lalu minta Ganjar menyetujui sebelum menganggap visual selesai. `npm run lint` memberi peringatan untuk pembawa di Setup/Explain, Explain tanpa pola, `fontSize` di views, dan objek `draf`.
+
+## Arah visual dan branding (diputuskan Ganjar, 28 Nov 2026)
+Ganjar memilih **beralih penuh ke gaya paper-cut lightbox untuk semua video baru** (versi 3D di `src/paper-cut/three/`), sambil mempertahankan identitas **papan tulis** lewat unsur penanda, bukan lewat gaya gambar.
+- **Bawaan video baru:** `--tema paper-cut-3d`. Video lama (kertas berpetak, Dark Chalk) tidak diubah kecuali diminta.
+- **Penanda papan tulis (rencana, belum diuji di render):** teks judul berkapur (`Teks` dark-chalk atau strip kertas `Judul3D`), plakat kayu berpapan tulis untuk nama seri, tanda air kapur dan kartu penutup `@dipapantulis`. Plakat sebagai overlay 2D di atas `ThreeCanvas` belum diuji. Nama seri (sementara "Legenda Nusantara") belum diputuskan.
+- **Dua dunia lewat tangga warna:** bagian legenda memakai tangga `malam`, bagian sains `senja`; pergantian dunia = pergantian scene (tiap scene punya `Kotak3D` sendiri), dengan lampu padam sebentar pada kata "Tapi".
+- **Tokoh siluet:** hanya bila Ganjar mengizinkan untuk video itu (cerita bertokoh seperti legenda butuh). Rig `Pekerja` di `src/videos/RelKeretaDipasang/assets/kit.tsx` dapat dipinjam.
+- **Risiko yang sudah diketahui:** biaya produksi harian lebih besar daripada tema lama; `Lembar` belum punya rotasi; teks di dalam gambar belum ada selain `Judul3D`/`Teks`; belum ada pola penjelas versi kertas; waktu render dan kestabilan Studio untuk video banyak scene belum diukur. Bila jadwal harian tidak terkejar, kembali ke tema yang lebih murah (diskusikan dengan Ganjar).
 
 ## Tema alternatif: Dark Chalk Storytelling (dicoba 12 Nov 2026)
 Papan tulis hijau (varian navy tersedia) dengan bingkai kayu, garis kapur putih, dan aksen emas. Dipilih Ganjar sebagai tema percobaan; video pertama `EsBatuMengapung`. Tema ini pilihan per video, bukan bawaan; tema kertas berpetak juga bukan bawaan.
@@ -51,7 +89,7 @@ Papan tulis hijau (varian navy tersedia) dengan bingkai kayu, garis kapur putih,
 - Objek kapur ada di `src/dark-chalk/objek/`, di luar `src/props`, jadi tidak lewat registry props lama; tinjauan Ganjar tetap perlu.
 
 ## Tema alternatif: Paper-cut Lightbox (ditambah 28 Nov 2026)
-**Default tanpa efek kertas; tema ini (dan `paper-cut-3d` di bawah) hanya bila Ganjar memintanya.** **Efek serat kertas juga mati secara bawaan**: `<Lapis serat>` (SVG) dan `<Kotak3D serat>` (3D) baru menggambar serat bila Ganjar memintanya. Tepi terang atas, tepi gelap bawah, dan bayangan tetap ada.
+**Sejak 28 Nov 2026 gaya paper-cut menjadi arah visual akun (lihat "Arah visual dan branding"); versi 3D (`paper-cut-3d`) yang dipakai untuk video baru, versi SVG ini tetap tersedia.** **Efek serat kertas mati secara bawaan**: `<Lapis serat>` (SVG) dan `<Kotak3D serat>` (3D) baru menggambar serat bila Ganjar memintanya (efek serat tetap tidak bawaan). Tepi terang atas, tepi gelap bawah, dan bayangan tetap ada.
 Kotak lampu gelap berisi lembar kertas potong yang disinari dari belakang. Acuan: gaya `paper-lantern` ("Paper-cut Lightbox") di `/Users/ganjarhadiatna/Projects/lemo-opuscar/styles/paper-lantern/STYLE.md` (versi aslinya Three.js/WebGL; di sini ditulis ulang dengan SVG + filter). Pilihan per video seperti tema lain: `video:new --tema paper-cut`.
 - **Aturan gaya:** lapis belakang terang dan tembus cahaya, lapis depan gelap dan pekat (tangga nilai = kedalaman, jangan dibalik); satu suhu warna per tumpukan (`TANGGA` di `src/paper-cut/palette.ts`: malam, senja, salju); cahaya hangat + satu aksen; gerak seperti kertas di tongkat (geser, putar, tumbuh dari satu tepi), tanpa squash dan morph.
 - **Pustaka** `src/paper-cut/Kertas.tsx`: `Lapis` (satu lembar: badan berserat + tepi terang atas + bayangan gelap bawah + bayangan jatuh; `geser` untuk paralaks), `lereng` (punggung gunung bersudut), `Cahaya` (cahaya belakang; taruh setelah lapis belakang, sebelum lapis depan), `Nyala` (jendela/bulan berpijar, `nyala` 0..1 = saklar), `kedip`, `Kertas` (gerak kamera halus; dipasang ShortEdu), `LatarKotak`. Demo: komposisi `PaperCut-Demo` (folder Paper-Cut di Studio). Template scene: `scripts/templates/short-edu/scene-paper-cut.tsx.tmpl`.
@@ -59,7 +97,7 @@ Kotak lampu gelap berisi lembar kertas potong yang disinari dari belakang. Acuan
 - Warna di `src/videos/` tetap dari palet (`TANGGA`/`KOTAK`), bukan hex baru.
 
 ## Tema alternatif: Paper-cut 3D (ditambah 28 Nov 2026, percobaan)
-**Default tanpa efek kertas: tema `paper-cut` dan `paper-cut-3d` (efek kertas potong) hanya dipakai bila Ganjar memintanya secara eksplisit; jangan menawarkannya sebagai bawaan atau memilihnya sendiri.** Versi WebGL dari Paper-cut Lightbox, lebih dekat ke paper-lantern: bayangan spot nyata, cahaya belakang menembus tiap lapis menurut `trans`, bloom, DoF opsional. Pilih per video: `video:new --tema paper-cut-3d` (`ShortEdu tema="paper-cut-3d"`; caption memakai tema `paper-cut`).
+**Bawaan video baru sejak 28 Nov 2026 (percobaan; lihat "Arah visual dan branding").** Versi WebGL dari Paper-cut Lightbox, lebih dekat ke paper-lantern: bayangan spot nyata, cahaya belakang menembus tiap lapis menurut `trans`, bloom, DoF opsional. Pilih per video: `video:new --tema paper-cut-3d` (`ShortEdu tema="paper-cut-3d"`; caption memakai tema `paper-cut`).
 - **Stack:** `three`, `@react-three/fiber`, `@remotion/three` (`<ThreeCanvas>`). `remotion.config.ts` sudah memasang `Config.setChromiumOpenGlRenderer("angle")` (tanpa itu WebGL jatuh ke SwiftShader yang sekitar 6x lebih lambat), jadi `remotion render`/`still` tidak perlu flag. Ukuran uji: demo 150 frame ≈ 6 dtk; `BulanBersinar3D` 879 frame (5 scene) ≈ 28 dtk di Mac 10 core, tanpa VO.
 - **Pustaka** `src/paper-cut/three/`: `Kotak3D` (kanvas + spot + cahaya belakang + pascaproses; props `tangga`, `nyala` 0..1, `dolly` 0..1, `sumber`, `bloom`, `kabur`), `Lembar` (satu lapis; `z`, `trans`, `gambar(x)` dalam meter, `geser` untuk paralaks), `gunung`, `potong` (lubang), `Pijar` (jendela berpijar di belakang lubang), `Bulan3D`, `Judul3D` (strip kertas tumbuh dari kiri, `muncul` 0..1), `bahan.ts` (utilitas, `RONGGA`). Demo: `PaperCut3D-Demo` (folder Paper-Cut). Template: `scene-paper-cut-3d.tsx.tmpl`.
 - **Aturan:** tiap scene memasang satu `<Kotak3D>` sendiri (satu konteks WebGL per scene; premount 2 dtk berarti paling banyak dua hidup bersamaan). Koordinat meter, y ke atas, z negatif = jauh (langit -0.14 … depan -0.03). Nilai lapis: belakang terang dan tembus (`trans` ≈ .9), depan gelap dan pekat (≈ .05). Warna dari `TANGGA`. Judul tidak melempar dan tidak menerima bayangan; atas strip di bawah y ≈ 0.19 m (safe zone). Gerak hanya dari `useCurrentFrame()`/`at()`.
@@ -69,8 +107,8 @@ Kotak lampu gelap berisi lembar kertas potong yang disinari dari belakang. Acuan
 
 ## Audiens dan posisi akun (disepakati Ganjar, 31 Okt 2026)
 - **Audiens:** orang Indonesia usia 15–25 yang penasaran (SMA sampai awal kuliah); materi tetap bisa dipahami anak SMP. Belum menargetkan anak SD (nada dan aturan platform berbeda; perlu dicek dulu).
-- **Posisi:** "Sains 60 detik yang bikin kamu bilang 'oh iya ya!'", dibawakan narator dengan stickman Ganjar sebagai pembawa di layar.
-- **Pembeda:** (1) format pendek vertikal, satu pertanyaan sehari-hari per video (Hook selalu pertanyaan 5W1H); (2) papan tulis hijau dengan gambar kapur (tema Dark Chalk, bila dipilih per video); (3) satu karakter cast per pilar topik hanya bila diminta. Ciri tebakan keliru + Twist adalah format lama (sebelum 13 Nov 2026).
+- **Posisi:** "Sains 60 detik yang bikin kamu bilang 'oh iya ya!'", dibawakan narator; sejak 28 Nov 2026 dalam bentuk cerita (lihat "Metodologi cerita"). Tanpa pembawa kecuali diminta.
+- **Pembeda:** (1) format pendek vertikal, satu pertanyaan sehari-hari per video (Hook selalu pertanyaan 5W1H); (2) gaya visual paper-cut lightbox dengan penanda papan tulis ("Arah visual dan branding"); video lama memakai Dark Chalk; (3) satu karakter cast per pilar topik hanya bila diminta. Ciri tebakan keliru + Twist adalah format lama (sebelum 13 Nov 2026).
 - **Pilar konten (karakter):** Tubuh manusia (Jantung), Bumi & antariksa (Bumi), Cuaca & air (Awan, Tetes), Teknologi (Robo), Sejarah (Raka), Fakta umum (Buku).
 - **Komposisi awal:** IPA sekitar 70%, sisanya sejarah dan teknologi. Ini hipotesis kerja dari riset kecil (satu akun pembanding, sampel kecil, label dibuat sendiri); data video nyata yang menentukan, jangan diperlakukan sebagai fakta.
 - **Uji A/B selesai secara keputusan:** versi narator dengan visual sederhana dipilih Ganjar sebagai konsep utama (11 Nov 2026). Versi Tako berbicara sendiri tidak dibuat lagi.
@@ -92,6 +130,8 @@ Kotak lampu gelap berisi lembar kertas potong yang disinari dari belakang. Acuan
 - **Aturan:** akun berdiri sendiri (tanpa tautan atau nama Coderium dan @ganjar_hadiatna, tanpa nama pribadi, tanpa nama karakter di nama akun). Frasa "oh iya ya" tidak lagi dipakai di bio.
 - **Jadwal: 1 video setiap hari (diputuskan Ganjar 27 Nov 2026 untuk mengejar jam tayang; sebelumnya 3 video seminggu).** Kerjakan per paket mingguan (naskah, VO, render) dan jadwalkan lewat Scheduled content Instagram. Fakta tetap bersumber dan variasi format dijaga (risiko templat YouTube). Evaluasi setelah 14 hari; bila kualitas turun, kembali ke 4–5 video seminggu. Bila jadwal berubah, ubah bio di semua platform.
 - **Data awal Instagram (screenshot Ganjar, 27 Nov 2026):** 17 unggahan, 9,5 ribu views dan 7,4 ribu penonton dalam 30 hari (hampir semuanya non-follower), tetapi hanya 6 follower dan komentar atau send hampir nol. Jangkauan berjalan; kelemahannya konversi follow dan interaksi. Video terbaik: es batu mengapung (2 ribu views, rasio like sekitar 4,4%).
+- **Dasar pembanding per video (screenshot Ganjar, 28 Nov 2026):** `TsunamiTerjadi` (22 jam): 389 views, rata-rata tonton 12,87 dtk dari 49 dtk, retensi sekitar 50% di dtk 3–4 dan sekitar 33% di dtk 6, 11 like, 0 komentar, 0 share, 1 save, 0 follower baru. `EsBatuMengapung` (8 hari): 1,9 ribu views, rata-rata 19,16 dtk dari 56 dtk, retensi sekitar 50% di dtk 6 dan sekitar 10% di akhir, 88 like, 1 komentar, 1 share, 17 save. Kedua video nyaris tidak menambah follower (total 6). Kesimpulan kerja: isi video cukup, **hook dan alasan follow** yang lemah; jangkauan bukan hambatan. Angka sampel kecil, jangan dibaca sebagai pasti.
+- **Bio dan deskripsi di atas ditahan**: menyebut "papan tulis hijau" dan belum mengikuti arah visual dan konsep cerita terbaru. Tulis ulang bersama Ganjar setelah konsep final sebelum dipasang.
 - **Catatan platform (dicek 13 Nov 2026 dari ringkasan media, bukan teks kebijakan resmi; cek ulang berkala):** TikTok: aktifkan label konten AI untuk video bersuara ElevenLabs. YouTube: konten generik atau berulang berbasis templat berisiko untuk monetisasi, jadi variasikan visual, jenis pertanyaan, dan cara menjelaskan; hindari persona AI yang memberi nasihat medis atau hukum. Instagram: penalti menyasar unggahan ulang konten orang lain, bukan animasi orisinal.
 
 ## Struktur video (wajib, tanpa pengecualian)
@@ -126,7 +166,8 @@ src/videos/
 
 Aturan:
 - Nama folder = id komposisi = `META.id` (PascalCase). Id scene PascalCase dan sama dengan nama berkas di `views/`: `Hook`, `Setup`, `Twist`, `Explain`/`Explain1..n`, `Payoff`, `Cta`.
-- Urutan cerita baku (format baru, 13 Nov 2026): Hook (pertanyaan 5W1H) → Explain (satu atau lebih) → Payoff → Cta. Setup dan Twist hanya untuk video lama atau bila Ganjar memintanya. Ubah `--scenes` hanya bila naskah memang berbeda.
+- Urutan cerita baku (format baru, 13 Nov 2026): Hook (pertanyaan 5W1H) → Explain (satu atau lebih) → Payoff → Cta. Setup dan Twist hanya untuk video lama atau bila Ganjar memintanya. Ubah `--scenes` hanya bila naskah memang berbeda (mis. video cerita memakai Explain1..4). Scene `Kunci` belum diterima `--scenes`; tambahkan manual di `scenes.ts` dan `views/`.
+- Video bercerita tetap memakai id scene yang sama; kerangka cerita (ABT, Story Spine, dll.) dicatat di `script.md` bagian "Kerangka cerita", bukan lewat id scene baru.
 - **Alur kerja:** `script.md` disetujui Ganjar → isi `scenes.ts` dari naskah → tinjau tempo dalam mode animatik → objek yang belum ada dicatat di registry (`antre`) lalu dibuat di `src/props/<domain>/` → tulis `views/` → tinjau di Studio dengan `<ShortEdu safeZone />` → VO (dengan persetujuan Ganjar) → render. **Caption unggahan dan tag** (Instagram, TikTok, YouTube Shorts) wajib ditulis di bagian "Caption unggahan dan tag" pada `script.md` tiap video, tanpa menunggu diminta (templat di `video:new`, aturan di skill `edumotion-naskah`).
 - Objek yang bisa dipakai ulang masuk `src/props/<domain>/`, komponen penjelas lintas video masuk `src/explainers/`. Folder `props/` di dalam video hanya untuk objek yang tidak akan dipakai ulang.
 - Jangan menulis warna heksadesimal di `src/videos/<Nama>/`; pakai `useTheme()` atau `TOPIC_COLORS` (`src/themes/topics.ts`).

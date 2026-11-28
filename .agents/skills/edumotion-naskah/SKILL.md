@@ -8,7 +8,8 @@ Naskah adalah sumber kebenaran video. Kode (`scenes.ts`, `views/`) mengikuti nas
 Aturan konsep ada di `CLAUDE.md` bagian "Format video"; skill ini menjelaskan cara menulisnya.
 
 ## Urutan kerja
-0. **Tema dan karakter.** Tema (kertas berpetak atau Dark Chalk) dipilih Ganjar per video tanpa bawaan; bila permintaan belum menyebutnya, tanyakan dulu. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
+0. **Tema dan karakter.** Bawaan video baru: `paper-cut-3d` (keputusan Ganjar 28 Nov 2026); tema kertas berpetak atau Dark Chalk hanya bila Ganjar menyebutnya. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
+0b. **Kerangka cerita.** Pilih satu menurut jenis topik (tabel "Kerangka cerita" di bawah), sebutkan di `script.md`, dan usulkan ke Ganjar bersama naskah.
 1. **Satu pertanyaan sehari-hari.** Tulis dulu satu kalimat jawaban (calon Payoff). Bila jawabannya butuh lebih dari satu kalimat pendek, topiknya terlalu lebar; persempit.
 2. **Kumpulkan fakta dan sumber dulu**, baru menulis. Tiap klaim angka atau sebab-akibat harus punya sumber di bagian "Fakta dan sumber". Yang belum bersumber ditandai "belum terverifikasi", jangan disamarkan.
 3. **Tulis `script.md`** mengikuti templat (tabel: Scene, Narasi, Dur, Visual dan aksi, SFX).
@@ -24,6 +25,21 @@ Aturan konsep ada di `CLAUDE.md` bagian "Format video"; skill ini menjelaskan ca
 | Explain1..n | Satu gagasan per scene, 2–4 scene. Urut dari sebab ke akibat. | 5–10 dtk tiap scene |
 | Payoff | Jawaban dalam satu sampai dua kalimat, diawali "Jadi …". | 5–7 dtk |
 | Cta | Satu pertanyaan lanjutan untuk komentar. Tidak menyatakan fakta baru. | 3–4 dtk |
+
+## Kerangka cerita (storytelling, disepakati 27–28 Nov 2026)
+Aturan dan alasannya ada di `CLAUDE.md` bagian "Metodologi cerita"; ini cara menulisnya.
+| Jenis topik | Kerangka | Urutan narasi |
+|---|---|---|
+| Sains atau mitos ("apa benar…?") | **ABT** | Hook → yang dipercaya orang (dan) → "Tapi" fakta berbeda → "Karena itu" penjelasan → Payoff |
+| Tokoh, sejarah, legenda | **Story Spine** | Hook → Dahulu → Setiap hari → Sampai suatu hari → Karena itu (×2) → Akhirnya → Sejak itu |
+| Fenomena yang bisa dialami | **Pengandaian** | Hook → "Bayangkan kamu…" → kejadian → "apa benar?" → jawaban |
+| Legenda yang punya penjelasan alam | **Legenda vs sains** | Hook → legenda singkat ("konon") → "Tapi" → penjelasan sains (±60% durasi) → Payoff menyandingkan keduanya |
+- **Hook di depan, kerangka sesudahnya**: kata "Dahulu" atau "Bayangkan" tidak boleh menjadi kalimat pertama.
+- **Payoff cerita** boleh tidak diawali "Jadi"; pada legenda vs sains, pakai dua kalimat sejajar ("Menurut legenda, … Menurut sains, …").
+- **Alasan follow di detik 20–25**: satu kalimat pendek yang menjanjikan lanjutan atau seri; pasang tag `@dipapantulis` kecil di sudut. Cta berupa pertanyaan tentang penonton ("Dongeng, atau ingatan?") ditambah "Follow untuk …".
+- **Kejujuran:** legenda diawali "konon" dan tanpa detail gelap; klaim yang belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut; tafsiran ("ingatan leluhur") hanya sebagai pertanyaan; skenario pengandaian tidak menambah fakta yang tidak ada di sumber.
+- **Sumber sekunder** (artikel, Wikipedia) dicek ke makalah atau lembaga aslinya sebelum produksi; sisanya "belum terverifikasi".
+- Tulis bagian "Kerangka cerita" di `script.md` (nama kerangka + satu baris pemetaan scene ke tahap cerita) dan catat di `README.md` video apa yang berbeda dari video sebelumnya, supaya hasil retensi bisa dibandingkan.
 
 ## Suara dan bahasa
 - Semua kalimat dibawakan **narator**. Tokoh di layar tidak ditambahkan kecuali diminta; bila ada (pembawa stickman Ganjar, cast), mereka tidak berbicara dan reaksinya ditulis di brief visual.
@@ -41,6 +57,7 @@ Visual yang tidak nyambung biasanya berasal dari brief yang kabur. Isi tabel "Br
 - **Pola:** `visual` (gambar atau objek beranimasi, bawaan) untuk Hook, Twist, Payoff, Cta; `karakter` hanya bila Ganjar meminta tokoh; untuk Setup dan Explain pilih satu pola per gagasan:
   `Bandingkan` (dua hal, A vs B), `Langkah` (urutan atau daftar alasan, 2–4 butir), `SebabAkibat` (satu sebab, satu akibat),
   `Sorot` (satu objek, bagian-bagiannya ditunjuk), `AngkaBesar` (satu angka mengejutkan). Paling banyak dua pola (dua fase) per scene.
+- **Tema Paper-cut 3D (bawaan sejak 28 Nov 2026):** pola penjelas versi kertas belum ada, jadi kolom Pola diisi `visual` atau deskripsi adegan (lapis, `Lembar`, `gunung`, `Pijar`, `Judul3D`). Brief menuliskan tangga warna per scene (`malam`/`senja`/`salju`), lapis dari belakang ke depan, gerak (`nyala`, `dolly`, `sumber`, geser) dan kata kunci → aksi. Objek yang belum ada ditandai `antre`; teks di dalam gambar hanya lewat `Judul3D` atau teks kapur. Aturan teknisnya di `CLAUDE.md` bagian "Paper-cut 3D".
 - **Tema Dark Chalk:** pola yang sama berlaku (varian kapur di `src/dark-chalk/pola`: `SebabAkibat`, `Koreksi`, `Sorot`, `Bandingkan`, `Langkah`, `Kunci`). Video boleh tanpa tokoh sama sekali; Hook, Twist, Payoff, dan Cta lalu ditulis sebagai gambar (objek, perbandingan, kartu koreksi), bukan reaksi pembawa. Brief tetap memakai kolom Pola, Objek utama, Label, dan Kata kunci → aksi.
 - **Penanda `Sorot`:** garis penunjuk dari `dari` ke `ke`; label otomatis di belakang pangkal garis. Di brief, tulis posisi label agar tidak dilewati garis atau gambar lain.
 - **Judul:** paling banyak 6 kata, menyatakan inti scene (bukan topik umum), satu kata disorot.
@@ -55,7 +72,7 @@ Visual yang tidak nyambung biasanya berasal dari brief yang kabur. Isi tabel "Br
 
 ## Caption unggahan dan tag (wajib, tiap video)
 Setiap `script.md` punya bagian "Caption unggahan dan tag" (templat sudah ada di `video:new`). Tulis langsung bersama naskah, jangan menunggu diminta; contoh terbaru: `src/videos/PesawatTerbang/script.md`.
-- **Caption (Instagram dan TikTok):** baris pertama = pertanyaan Hook + satu emoji; lalu jawaban 2–4 kalimat yang hanya mengulang isi narasi dan tabel fakta (angka dibulatkan dengan "sekitar"); lalu pertanyaan Cta dengan ajakan "Tulis di komentar 👇"; penutup tetap: `Follow @dipapantulis, 1 pertanyaan 1 animasi tiap Selasa, Kamis & Sabtu ✏️`.
+- **Caption (Instagram dan TikTok):** baris pertama = pertanyaan Hook + satu emoji; lalu jawaban 2–4 kalimat yang hanya mengulang isi narasi dan tabel fakta (angka dibulatkan dengan "sekitar"); lalu pertanyaan Cta dengan ajakan "Tulis di komentar 👇"; penutup tetap: `Follow @dipapantulis, 1 pertanyaan 1 animasi tiap hari ✏️`.
 - **Tag:** sekitar 10 tagar (topik, kata kunci, `#faktaunik #animasiedukasi #belajarsains #tahukahkamu #dipapantulis`).
 - **YouTube Shorts:** judul = pertanyaan Hook + ` #shorts`; kolom tag 6–8 kata kunci dipisah koma.
 - Catatan di bawahnya: pengingat label konten AI TikTok (VO ElevenLabs), klaim yang sengaja tidak dipakai, dan bahwa jawaban Cta tidak dibocorkan.
@@ -63,6 +80,8 @@ Setiap `script.md` punya bagian "Caption unggahan dan tag" (templat sudah ada di
 
 ## Daftar periksa sebelum minta persetujuan
 - [ ] Jawaban video bisa diucapkan dalam satu kalimat.
+- [ ] Kerangka cerita dipilih dan dicatat; Hook mendahului kerangka; ada alasan follow di detik 20–25.
+- [ ] Legenda diawali "konon"; klaim belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut.
 - [ ] Tiap scene Explain hanya memuat satu gagasan.
 - [ ] Tidak ada kalimat lebih dari 15 kata.
 - [ ] Tiap istilah baru dijelaskan di kalimat yang sama.

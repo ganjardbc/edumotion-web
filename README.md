@@ -1,6 +1,6 @@
 # Edumotion Web
 
-Proyek Remotion untuk akun animasi 2D edukasi di Instagram dan TikTok: video pendek vertikal (1080×1920, 30 fps, 30–120 detik) yang dibawakan narator, dengan stickman Ganjar sebagai pembawa di atas kertas berpetak dan 18 karakter cast sebagai tokoh di layar (tidak berbicara). Aturan lengkap, keputusan akun, dan struktur video ada di [CLAUDE.md](CLAUDE.md); design system di [design-system/edumotion-design-system/](design-system/edumotion-design-system/readme.md).
+Proyek Remotion untuk akun animasi 2D edukasi di Instagram dan TikTok: video pendek vertikal (1080×1920, 30 fps, 30–120 detik) yang dibawakan narator, dibangun sebagai cerita. Gaya visual bawaan sejak 28 Nov 2026: paper-cut 3D (tema lama kertas berpetak dan Dark Chalk tetap tersedia); karakter di layar hanya bila diminta (stickman Ganjar atau cast, tidak berbicara). Aturan lengkap, keputusan akun, dan struktur video ada di [CLAUDE.md](CLAUDE.md); design system di [design-system/edumotion-design-system/](design-system/edumotion-design-system/readme.md).
 
 ## Perintah
 
@@ -9,7 +9,7 @@ npm i --loglevel=error      # pasang dependensi
 npm run dev                 # Remotion Studio
 npm run lint                # eslint + tsc + check-videos + lint-props (jalankan sebelum selesai)
 npm run build               # bundle
-npm run video:new -- <NamaPascalCase> "<Judul>" --topic <topik> --cast <id,id> --voice <suara>
+npm run video:new -- <NamaPascalCase> "<Judul>" --topic <topik> --tema <paper-cut-3d|dark-chalk|kertas|paper-cut> [--cast <id,id>] --voice <suara>
 npm run cast:export         # ekspor paket cast ke design-references/tako_cast/
 npx remotion render         # render video
 ```
