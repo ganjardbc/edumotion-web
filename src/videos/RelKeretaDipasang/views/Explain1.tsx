@@ -1,24 +1,21 @@
 import type React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { Ekskavator, Pekerja } from "../../../paper-cut/objek";
+import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
 import type { SceneProps } from "../../_shared/types";
-import { Zoom, Jalur, KOTAK, Latar, Tanah, T } from "../assets/kit";
-
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+import { BandaDepan, CLAMP, Ekskavator, Jalur, Latar, Pekerja, Tanah } from "../assets/kit";
 
 // Ekskavator menggali di kiri; hamparan kerikil tumbuh dari kiri ke kanan mulai kata "kerikil".
-export const Explain1: React.FC<SceneProps> = ({ at }) => {
+export const Explain1: React.FC<SceneProps> = ({ at, frames }) => {
   const frame = useCurrentFrame();
   const kerikil = interpolate(frame, [at("kerikil"), at("kerikil") + 90], [-20, 1100], CLAMP);
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <Zoom>
+    <Kotak3D tangga="senja" bloom={0.12} dolly={frame / frames}>
       <Latar />
-      <Jalur kerikil={kerikil} bantalan={0} rel={0} baut={0} />
       <Tanah />
-      <Ekskavator x={175} y={1400} t={frame} warna={T.depan} aksen={T.cahaya} />
-      <Pekerja x={860} y={1400} t={frame} warna={T.depan} rompi={T.cahaya} helm={KOTAK.aksen} arah={-1} />
-      </Zoom>
-    </svg>
+      <Jalur kerikil={kerikil} bantalan={0} rel={0} hidup />
+      <Ekskavator x={175} y={1400} t={frame} />
+      <Pekerja x={860} y={1400} t={frame} arah={-1} />
+      <BandaDepan />
+    </Kotak3D>
   );
 };

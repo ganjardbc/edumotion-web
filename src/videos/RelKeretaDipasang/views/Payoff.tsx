@@ -1,24 +1,23 @@
 import type React from "react";
 import { useCurrentFrame } from "remotion";
-import { Kereta, Pekerja } from "../../../paper-cut/objek";
+import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
 import type { SceneProps } from "../../_shared/types";
-import { Zoom, Jalur, KOTAK, Latar, RY, Tanah, T } from "../assets/kit";
+import { BandaDepan, Jalur, Kereta, Latar, Pekerja, Tanah } from "../assets/kit";
 
 // Jalur selesai; kereta melintas tepat di kata "kereta", tiga pekerja menonton.
-export const Payoff: React.FC<SceneProps> = ({ at }) => {
+export const Payoff: React.FC<SceneProps> = ({ at, frames }) => {
   const frame = useCurrentFrame();
   const x = -1300 + Math.max(0, frame - (at("kereta") - 30)) * 20;
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <Zoom>
+    <Kotak3D tangga="senja" bloom={0.12} dolly={frame / frames}>
       <Latar />
-      <Jalur />
-      <Kereta x={x} y={RY} warna={T.depan} cahaya={T.cahaya} aksen={KOTAK.aksen} />
       <Tanah />
+      <Jalur />
+      <Kereta kiri={x} />
       {[200, 290, 380].map((px, i) => (
-        <Pekerja key={px} x={px} y={1390 + i * 6} t={frame} warna={T.depan} rompi={T.cahaya} helm={KOTAK.aksen} arah={i === 1 ? -1 : 1} />
+        <Pekerja key={px} x={px} y={1390 + i * 6} t={frame} arah={i === 1 ? -1 : 1} />
       ))}
-      </Zoom>
-    </svg>
+      <BandaDepan />
+    </Kotak3D>
   );
 };

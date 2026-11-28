@@ -4,6 +4,6 @@ import { BASE_SCENES, META } from "./scenes";
 import { RENDERERS } from "./views";
 import { VO } from "./voiceover";
 
-// Komposisi RelKeretaDipasang (tema paper-cut). Alur, audio, dan caption ditangani ShortEdu; isi visual ada di views/.
+// Komposisi RelKeretaDipasang (tema paper-cut-3d). Alur, audio, dan caption ditangani ShortEdu; isi visual ada di views/.
 // Props `safeZone` dan `animatic` bisa diubah di panel props Remotion Studio.
-export const RelKeretaDipasang: React.FC<VideoProps> = (props) => <ShortEdu scenes={BASE_SCENES} renderers={RENDERERS} vo={VO} topic={META.topic} tema="paper-cut" {...props} />;
+export const RelKeretaDipasang: React.FC<VideoProps> = (props) => <ShortEdu scenes={BASE_SCENES} renderers={RENDERERS} vo={VO} topic={META.topic} tema="paper-cut-3d" {...props} />;

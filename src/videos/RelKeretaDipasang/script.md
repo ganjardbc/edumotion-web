@@ -1,7 +1,7 @@
 # Bagaimana Rel Kereta Dipasang?
 
-Topik: teknologi · Tema: paper-cut · Suara: narator (aldo) · Karakter di layar: (tanpa cast) (tanpa karakter kecuali diminta Ganjar)
-Status naskah: draf sampel tema paper-cut (menunggu persetujuan Ganjar; VO belum dibuat)
+Topik: teknologi · Tema: paper-cut-3d · Suara: narator (aldo) · Karakter di layar: (tanpa cast) (tanpa karakter kecuali diminta Ganjar)
+Status naskah: draf sampel tema paper-cut-3d (menunggu persetujuan Ganjar; VO belum dibuat)
 
 Struktur (format baru, 13 Nov 2026): Hook (satu pertanyaan 5W1H) → Penjelasan → Payoff → Ajakan. Tanpa tebak-tebakan. Setup dan Twist hanya bila Ganjar memintanya.
 Pertanyaan Hook (5W1H): Bagaimana rel kereta dipasang?
