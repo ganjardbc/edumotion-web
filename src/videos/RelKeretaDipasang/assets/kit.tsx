@@ -22,8 +22,8 @@ type Px = { readonly ox: number; readonly oy: number; readonly lebar: number; re
 const kerangka = (c: Ctx2D, ox: number, oy: number, gambar: (c: Ctx2D) => void) => { c.save(); c.scale(K, -K); c.translate(-ox, -oy); gambar(c); c.restore(); };
 
 // Lembar yang dipasang dengan koordinat piksel adegan: (ox, oy) = pusat lembar, lebar/tinggi dalam px; `geser` = geser x (px).
-export const LapisPx: React.FC<Px & { readonly z: number; readonly trans: number; readonly gambar: (c: Ctx2D) => void; readonly geser?: number; readonly hidup?: boolean; readonly tanpaBayangan?: boolean }> = ({ ox, oy, lebar, tinggi, z, trans, gambar, geser = 0, hidup, tanpaBayangan }) => (
-  <Lembar z={z} trans={trans} w={lebar * K} h={tinggi * K} x={mx(ox)} y={my(oy)} geser={geser * K} hidup={hidup} tanpaBayangan={tanpaBayangan} gambar={(c) => kerangka(c, ox, oy, gambar)} />
+export const LapisPx: React.FC<Px & { readonly z: number; readonly trans: number; readonly gambar: (c: Ctx2D) => void; readonly geser?: number; readonly hidup?: boolean; readonly tanpaBayangan?: boolean; readonly tanpaTerima?: boolean }> = ({ ox, oy, lebar, tinggi, z, trans, gambar, geser = 0, hidup, tanpaBayangan, tanpaTerima }) => (
+  <Lembar z={z} trans={trans} w={lebar * K} h={tinggi * K} x={mx(ox)} y={my(oy)} geser={geser * K} hidup={hidup} tanpaBayangan={tanpaBayangan} tanpaTerima={tanpaTerima} gambar={(c) => kerangka(c, ox, oy, gambar)} />
 );
 export const PijarPx: React.FC<Px & { readonly z: number; readonly bentuk: (c: Ctx2D) => void; readonly nyala?: number; readonly geser?: number; readonly warna?: string; readonly hidup?: boolean }> = ({ ox, oy, lebar, tinggi, z, bentuk, nyala, geser = 0, warna, hidup }) => (
   <Pijar z={z} w={lebar * K} h={tinggi * K} x={mx(ox)} y={my(oy)} geser={geser * K} nyala={nyala} warna={warna} hidup={hidup} bentuk={(c) => kerangka(c, ox, oy, bentuk)} />
@@ -35,23 +35,37 @@ const lereng = (c: Ctx2D, titik: ReadonlyArray<readonly [number, number]>, bawah
   c.lineTo(titik[titik.length - 1][0], bawah); c.closePath(); c.fill();
 };
 
+// Rumput potong gunting: deretan ujung runcing di sekitar `y`, tinggi bervariasi tetap (tanpa acak).
+const rumput = (c: Ctx2D, y: number, bawah: number, warna: string, langkah = 18) => {
+  const titik: Array<readonly [number, number]> = [];
+  for (let i = 0, x = -80; x < 1180; i++, x += langkah) titik.push([x, y + ((i * 5) % 3) * 4], [x + langkah / 2, y - 10 - ((i * 7) % 5) * 7]);
+  lereng(c, titik, bawah, warna);
+};
+
+export const MATAHARI_X = 680;
+// Sumber cahaya belakang Kotak3D tepat di matahari, supaya lapis di dekatnya yang paling berpijar.
+export const sumberMatahari = (matahariY = 760): readonly [number, number] => [mx(MATAHARI_X), my(matahariY)];
+
 // Senja: langit hangat, matahari rendah (Pijar), bukit jauh.
 export const Latar: React.FC<{ readonly matahariY?: number }> = ({ matahariY = 760 }) => (
   <>
     <LapisPx ox={540} oy={RY} lebar={2000} tinggi={2400} z={-0.14} trans={0.9} tanpaBayangan gambar={(c) => { c.fillStyle = T.langit; c.fillRect(-900, -600, 2700, 3600); }} />
-    <PijarPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.13} warna={KOTAK.teks} hidup bentuk={(c) => { c.beginPath(); c.arc(680, matahariY, 110, 0, 6.283); c.fill(); }} />
+    <PijarPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.13} warna={KOTAK.teks} hidup bentuk={(c) => { c.beginPath(); c.arc(MATAHARI_X, matahariY, 110, 0, 6.283); c.fill(); }} />
     <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.1} trans={0.75} gambar={(c) => lereng(c, [[-80, 1080], [180, 900], [440, 1060], [700, 860], [960, 1040], [1160, 920]], 2000, T.jauh)} />
   </>
 );
 
 // Tanah tempat pekerja berdiri (di belakang jalur dan pekerja).
 export const Tanah: React.FC = () => (
-  <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.07} trans={0.45} gambar={(c) => { c.fillStyle = T.tengah; c.fillRect(-20, 1215, 1120, 1400); }} />
+  <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.076} trans={0.45} gambar={(c) => { c.fillStyle = T.tengah; c.fillRect(-20, 1215, 1120, 1400); }} />
 );
 
-// Pita gelap depan (paling depan): latar gelap untuk caption.
+// Dua lembar depan bertepi rumput: semak (sedikit tembus, berpijar coklat) lalu pita paling depan yang pekat di belakang caption.
 export const BandaDepan: React.FC = () => (
-  <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.03} trans={0.06} gambar={(c) => lereng(c, [[-80, 1500], [360, 1450], [760, 1510], [1160, 1460]], 2600, T.depan)} />
+  <>
+    <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.04} trans={0.3} gambar={(c) => rumput(c, 1450, 2600, T.depan, 22)} />
+    <LapisPx ox={540} oy={RY} lebar={1300} tinggi={1700} z={-0.03} trans={0.04} gambar={(c) => rumput(c, 1575, 2600, KOTAK.gelap, 14)} />
+  </>
 );
 
 // Jalur: kerikil sampai x = `kerikil`, `bantalan` buah bantalan, rel baja sampai x = `rel`. `hidup` bila salah satunya berubah.
@@ -66,9 +80,13 @@ export const Jalur: React.FC<{ readonly kerikil?: number; readonly bantalan?: nu
     hidup={hidup}
     gambar={(c) => {
       const titik: Array<readonly [number, number]> = [];
-      for (let x = -20; x < kerikil; x += 22) titik.push([x, RY + 24 + ((Math.round(x / 22) * 7) % 3) * 5]);
-      titik.push([kerikil, RY + 28]);
-      if (titik.length > 1) lereng(c, titik, 1215, T.jauh);
+      // Puncak kerikil sedikit di bawah atas bantalan (RY + 16..22), jadi bantalan terbenam, tidak melayang.
+      for (let x = -20; x < kerikil; x += 22) titik.push([x, RY + 16 + ((Math.round(x / 22) * 7) % 3) * 3]);
+      titik.push([kerikil, RY + 20]);
+      // Kerikil = warna tanah + butir terang (bukan T.jauh, yang terbaca sebagai kaki gunung).
+      if (titik.length > 1) lereng(c, titik, 1215, T.tengah);
+      c.fillStyle = T.jauh;
+      for (let i = 0, x = -10; x < kerikil - 6; i++, x += 13) { c.beginPath(); c.arc(x, RY + 38 + ((i * 7) % 4) * 6, 3 + (i % 3), 0, 6.283); c.fill(); }
       c.fillStyle = T.depan;
       for (let i = 0; i < Math.min(N_BANTALAN, Math.floor(bantalan)); i++) { c.beginPath(); c.roundRect(bantalanX(i) - 28, RY, 56, 24, 4); c.fill(); }
       if (rel > 0) { c.fillStyle = KOTAK.teks; c.beginPath(); c.roundRect(-20, RY - 14, rel + 20, 14, 3); c.fill(); }
@@ -83,7 +101,7 @@ export const Baut: React.FC<{ readonly baut: number }> = ({ baut }) => (
     oy={RY}
     lebar={1200}
     tinggi={60}
-    z={-0.059}
+    z={-0.0595}
     hidup
     bentuk={(c) => {
       for (let i = 0; i < Math.min(N_BANTALAN, Math.floor(baut)); i++) { c.beginPath(); c.arc(bantalanX(i), RY - 7, 6, 0, 6.283); c.fill(); }
@@ -101,20 +119,30 @@ export const Pekerja: React.FC<{ readonly x: number; readonly y: number; readonl
     oy={y - 100}
     lebar={340}
     tinggi={300}
-    z={-0.05}
-    trans={0.06}
+    z={-0.056}
+    trans={0.06} tanpaTerima
     hidup={aksi !== "diam"}
     gambar={(c) => {
       const ayun = aksi === "jalan" || aksi === "angkat" ? Math.sin(t * 0.35) * 28 : 0;
       const palu = Math.max(0, Math.sin(t * 0.4));
       const lengan = aksi === "angkat" ? 100 : aksi === "palu" ? 25 + 110 * palu : -ayun * 0.9;
-      const [hx, hy] = ujung(lengan, 72, 0, -142);
+      // Lengan dua ruas (bahu → siku → tangan): siku menekuk searah ayunan, supaya tidak kaku seperti tongkat.
+      const siku = ujung(lengan * 0.7, 38, 0, -142);
+      const [hx, hy] = ujung(lengan * 0.7 + (aksi === "diam" ? 6 : 22), 36, siku[0], siku[1]);
       c.save(); c.translate(x, y); c.scale(arah, 1);
-      c.strokeStyle = T.depan; c.fillStyle = T.depan; c.lineWidth = 18; c.lineCap = "round";
-      const sela = aksi === "diam" ? 7 : 0; // kaki sedikit terbuka saat diam
-      for (const [sx, sy] of [ujung(ayun + sela, 86, 0, -88), ujung(-ayun - sela, 86, 0, -88)]) { c.beginPath(); c.moveTo(0, -88); c.lineTo(sx, sy); c.stroke(); }
-      c.beginPath(); c.moveTo(0, -142); c.lineTo(hx, hy); c.stroke();
-      c.beginPath(); c.roundRect(-21, -158, 42, 76, 14); c.fill();
+      c.strokeStyle = T.depan; c.fillStyle = T.depan; c.lineWidth = 17; c.lineCap = "round"; c.lineJoin = "round";
+      // Kaki dua ruas (paha → lutut → telapak); kaki yang mengayun ke belakang menekuk di lutut.
+      const sela = aksi === "diam" ? 7 : 0;
+      for (const a of [ayun + sela, -ayun - sela]) {
+        const lutut = ujung(a, 44, 0, -88);
+        const kaki = ujung(a * 0.3 - (a < 0 ? Math.abs(a) * 0.9 : 0), 44, lutut[0], lutut[1]);
+        c.beginPath(); c.moveTo(0, -88); c.lineTo(lutut[0], lutut[1]); c.lineTo(kaki[0], kaki[1]); c.stroke();
+        c.beginPath(); c.roundRect(kaki[0] - 8, kaki[1] - 5, 26, 11, 5); c.fill(); // sepatu
+      }
+      c.beginPath(); c.moveTo(0, -142); c.lineTo(siku[0], siku[1]); c.lineTo(hx, hy); c.stroke();
+      c.beginPath(); c.arc(hx, hy, 9, 0, 6.283); c.fill(); // telapak
+      c.beginPath(); c.roundRect(-21, -158, 42, 76, 16); c.fill();
+      c.beginPath(); c.roundRect(-8, -168, 16, 16, 6); c.fill(); // leher
       c.beginPath(); c.arc(0, -182, 21, 0, 6.283); c.fill();
       c.fillStyle = T.cahaya; c.beginPath(); c.roundRect(-21, -146, 42, 24, 6); c.fill();
       c.fillStyle = KOTAK.aksen; c.beginPath(); c.arc(0, -186, 26, Math.PI, 0); c.closePath(); c.fill();
@@ -140,8 +168,8 @@ export const Kereta: React.FC<{ readonly kiri: number }> = ({ kiri }) => {
         oy={RY - 100}
         lebar={PANJANG_KERETA + 40}
         tinggi={240}
-        z={-0.055}
-        trans={0.06}
+        z={-0.0565}
+        trans={0.06} tanpaTerima
         geser={kiri}
         gambar={(c) => {
           c.fillStyle = T.depan;
@@ -160,7 +188,7 @@ export const Kereta: React.FC<{ readonly kiri: number }> = ({ kiri }) => {
         oy={RY - 100}
         lebar={PANJANG_KERETA + 40}
         tinggi={240}
-        z={-0.054}
+        z={-0.0563}
         geser={kiri}
         bentuk={(c) => {
           for (let g = 0; g < GERBONG; g++) for (let i = 0; i < 5; i++) { c.beginPath(); c.roundRect(g * LEBAR_GERBONG + 24 + i * 54, RY - 160, 38, 44, 5); c.fill(); }
@@ -179,8 +207,8 @@ export const Ekskavator: React.FC<{ readonly x: number; readonly y: number; read
     oy={y - 130}
     lebar={640}
     tinggi={500}
-    z={-0.05}
-    trans={0.06}
+    z={-0.056}
+    trans={0.06} tanpaTerima
     hidup
     gambar={(c) => {
       const gali = Math.sin(t * 0.12);
@@ -203,5 +231,5 @@ export const Ekskavator: React.FC<{ readonly x: number; readonly y: number; read
 
 // Tumpukan batang rel baja tampak samping.
 export const TumpukanRel: React.FC<{ readonly x: number; readonly y: number }> = ({ x, y }) => (
-  <LapisPx ox={x + 150} oy={y - 44} lebar={340} tinggi={110} z={-0.05} trans={0.06} gambar={(c) => { c.fillStyle = KOTAK.teks; for (let i = 0; i < 4; i++) { c.beginPath(); c.roundRect(x, y - 22 * (i + 1), 300, 18, 5); c.fill(); } }} />
+  <LapisPx ox={x + 150} oy={y - 44} lebar={340} tinggi={110} z={-0.056} trans={0.06} tanpaTerima gambar={(c) => { c.fillStyle = KOTAK.teks; for (let i = 0; i < 4; i++) { c.beginPath(); c.roundRect(x, y - 22 * (i + 1), 300, 18, 5); c.fill(); } }} />
 );
