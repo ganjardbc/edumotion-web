@@ -47,7 +47,7 @@ Dasar: data Instagram 27 Nov 2026 menunjukkan jangkauan berjalan tetapi follow d
 **Aturan umum:**
 1. Hook (satu pertanyaan 5W1H, ≤6 kata, 3 detik pertama) mendahului kerangka; cerita dulu, konsep sains menyusul.
 2. Penonton ("kamu") atau tokoh menjadi pusat cerita, bukan daftar istilah. Satu tokoh, satu masalah.
-3. Gambar utama berganti sekitar tiap 2 detik (boleh 1,5–2,5); tiap pergantian membawa informasi baru.
+3. **Visual heboh, beat 1,5–3 detik (diminta Ganjar, 28 Nov 2026):** gambar utama berganti tiap beat 1,5–3 detik; tiap beat membawa informasi baru. Satu scene yang lebih dari 3 detik dibagi jadi beat di dalam view (kalimat naskah tidak diubah): ganti objek dan judul strip, kamera mendorong dari awal lagi, lampu padam sebentar di awal beat (rasa potongan gambar), dan gerak besar (objek meluncur, getar saat berhenti, bloom). Awal beat dipicu `at("kata")`. Pola kode: `pakaiBeat`, `kedip`, `Arus` di `src/videos/BumiBerhenti/assets/kit.tsx`. Pecah jadi scene terpisah hanya bila Ganjar menyetujui perubahan `scenes.ts`.
 4. **Alasan follow di detik 20–25**: satu kalimat pendek yang menjanjikan bagian lanjutan atau seri ("Follow untuk legenda berikutnya"), ditambah tag kecil `@dipapantulis` di sudut. Seri diberi nomor bila memungkinkan.
 5. Cta berupa pertanyaan tentang penonton yang mengundang komentar; tulis juga pertanyaan itu di caption dan sematkan satu komentar. Satu format berulang mingguan ("mitos atau fakta") boleh dicoba.
 6. Referensi ilmiah singkat ditulis di caption, bukan di narasi.
