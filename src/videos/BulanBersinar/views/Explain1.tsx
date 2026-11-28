@@ -1,37 +1,43 @@
 import type React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { Cahaya, Lapis, Nyala } from "../../../paper-cut/Kertas";
+import { Cahaya, Lapis, Nyala, lereng } from "../../../paper-cut/Kertas";
 import type { SceneProps } from "../../_shared/types";
-import { BukitDepan, Langit, KOTAK, T } from "../assets/kit";
+import { Beat, BukitDepan, Bulan, Kawah, KOTAK, Langit, T, pakaiBeat } from "../assets/kit";
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Matahari (kiri atas) menyinari Bulan abu-abu (kanan bawah). Pada kata "memantulkan" Bulan ikut menyala, separuh yang menghadap Matahari.
-export const Explain1: React.FC<SceneProps> = ({ at }) => {
+// And (ABT): Bulan tampak seperti lampu. Beat 1 "Tiap malam": desa kecil berjendela terang di bawah Bulan kecil.
+// Beat 2 "lampu": Bulan membesar di samping lampu jalan; keduanya berpijar.
+export const Explain1: React.FC<SceneProps> = ({ at, frames }) => {
   const frame = useCurrentFrame();
-  const sinar = interpolate(frame, [at("Matahari"), at("Matahari") + 25], [0, 1], CLAMP);
-  const pantul = interpolate(frame, [at("memantulkan"), at("memantulkan") + 18], [0, 1], CLAMP);
-  const [sx, sy, bx, by] = [230, 560, 790, 1020];
-  const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+  const { i, f, t } = pakaiBeat(frame, [0, at("lampu")], frames);
+  const rumah = [[90, 1040], [330, 1090], [600, 1030], [850, 1080]] as const;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
       <Langit />
-      <Lapis warna={T.jauh} isi={(w) => <circle cx={bx} cy={by} r={190} fill={w} />} />
-      <g opacity={pantul}>
-        <Nyala warna={KOTAK.teks} nyala={pantul} isi={(w) => <path d={`M ${bx} ${by - 190} A 190 190 0 0 0 ${bx} ${by + 190} A 120 190 0 0 1 ${bx} ${by - 190} Z`} fill={w} />} />
-      </g>
-      <g transform={`rotate(${frame * 0.5} ${sx} ${sy})`}>
-        {rays.map((a) => (
-          <polygon key={a} points={`${sx - 26},${sy - 190} ${sx + 26},${sy - 190} ${sx},${sy - 300}`} fill={T.cahaya} transform={`rotate(${a} ${sx} ${sy})`} />
-        ))}
-      </g>
-      <Nyala warna={T.cahaya} isi={(w) => <circle cx={sx} cy={sy} r={150} fill={w} />} />
-      <g opacity={sinar}>
-        {[-70, 0, 70].map((d) => (
-          <line key={d} x1={sx + 150} y1={sy + 60 + d} x2={sx + 150 + (bx - sx - 340) * sinar} y2={sy + 60 + d + (by - sy - 60) * 0.8 * sinar} stroke={T.cahaya} strokeWidth={16} strokeLinecap="round" opacity={0.85} />
-        ))}
-      </g>
-      <Cahaya x={sx} y={sy} jari={900} warna={T.cahaya} kuat={0.35} />
+      <Beat f={f} t={t} pertama={i === 0}>
+        {i === 0 ? (
+          <>
+            <Nyala warna={KOTAK.teks} nyala={interpolate(f, [0, 15], [0, 1], CLAMP)} isi={(w) => <Bulan id="e1a" x={760} y={620 - 40 * t} r={110} warna={w} />} />
+            <Lapis warna={T.tengah} isi={(w) => <path d={lereng([[-80, 1140], [260, 980], [640, 1110], [900, 960], [1160, 1100]])} fill={w} />} />
+            {rumah.map(([x, y], k) => (
+              <g key={k}>
+                <Lapis warna={T.bukit} isi={(w) => <path d={`M ${x} ${y + 120} L ${x} ${y} L ${x + 80} ${y - 60} L ${x + 160} ${y} L ${x + 160} ${y + 120} Z`} fill={w} />} />
+                <Nyala warna={T.cahaya} nyala={interpolate(f, [10 + k * 8, 22 + k * 8], [0, 1], CLAMP)} isi={(w) => <rect x={x + 55} y={y + 30} width={50} height={50} rx={6} fill={w} />} />
+              </g>
+            ))}
+          </>
+        ) : (
+          <>
+            <Nyala warna={KOTAK.teks} isi={(w) => <Bulan id="e1b" x={360} y={760} r={220} warna={w} />} />
+            <Kawah x={360} y={760} r={220} />
+            <Lapis warna={T.bukit} isi={(w) => <rect x={800} y={880} width={26} height={380} rx={8} fill={w} />} />
+            <Nyala warna={T.cahaya} nyala={interpolate(f, [4, 16], [0, 1], CLAMP)} isi={(w) => <circle cx={813} cy={860} r={70} fill={w} />} />
+            <Cahaya x={360} y={760} jari={1000} warna={KOTAK.teks} kuat={0.35} />
+            <Cahaya x={813} y={860} jari={700} warna={T.cahaya} kuat={0.35 * interpolate(f, [4, 16], [0, 1], CLAMP)} />
+          </>
+        )}
+      </Beat>
       <BukitDepan />
     </svg>
   );
