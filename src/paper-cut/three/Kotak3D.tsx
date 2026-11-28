@@ -30,17 +30,19 @@ export type Kotak3DProps = {
   readonly nyala?: number;
   // Dolly masuk 0..1 sepanjang scene (kamera maju ~10 cm).
   readonly dolly?: number;
-  // Titik sumber cahaya belakang (meter, tengah rongga = 0,0).
+  // Titik sumber cahaya belakang (meter, tengah rongga = 0,0). Boleh berubah tiap frame (matahari terbenam, sorot menyapu).
   readonly sumber?: readonly [number, number];
   // Pascaproses: kekuatan bloom (bawaan 0.28) dan bukaan DoF (0 = mati).
   readonly bloom?: number;
   readonly kabur?: number;
+  // Posisi lampu utama [x, y, z] meter (bayangan). Makin dekat ke sumbu kamera (x, y kecil), makin pendek bayangan jatuh. Bawaan [0.26, 0.3, 0.3].
+  readonly lampu?: readonly [number, number, number];
   // Efek serat kertas (tekstur serat + bintik tembus cahaya). Bawaan mati; hidupkan hanya bila diminta.
   readonly serat?: boolean;
   readonly children: React.ReactNode;
 };
 
-const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0, sumber = [0.04, -0.02], bloom = 0.28, kabur = 0, serat = false, children }) => {
+const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0, sumber = [0.04, -0.02], bloom = 0.28, kabur = 0, serat = false, lampu = [0.26, 0.3, 0.3], children }) => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const { gl, scene, camera, size } = useThree();
@@ -53,7 +55,7 @@ const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0,
       uLight: { value: new THREE.Vector3(sumber[0], sumber[1], -0.12) }, uLightR: { value: 0.2 }, uLightCol: { value: new THREE.Color(T.cahaya) }, uLit: { value: 1 }, uFloor: { value: 0.2 }, uMottle: { value: serat ? 1 : 0 },
     };
     return { u, cloud, tangga: T, serat };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- sumber/tangga dibaca sekali; ganti tangga = pindah tempat (scene lain)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tangga dibaca sekali (ganti tangga = pindah tempat); sumber diperbarui tiap frame di bawah
   }, []);
 
   const composer = useMemo(() => {
@@ -68,7 +70,8 @@ const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0,
   useEffect(() => () => composer.dispose(), [composer]);
 
   // Lampu: kedip halus (1 + .06·sin(7.3t)·sin(3.1t)); kamera: dolly + getar tangan.
-  ctx.u.uLit.value = 0.25 * Math.min(1, nyala * 4) + 0.75 * nyala * (1 + 0.06 * Math.sin(7.3 * t) * Math.sin(3.1 * t));
+  (ctx.u.uLight.value as THREE.Vector3).set(sumber[0], sumber[1], -0.12);
+  ctx.u.uLit.value =0.25 * Math.min(1, nyala * 4) + 0.75 * nyala * (1 + 0.06 * Math.sin(7.3 * t) * Math.sin(3.1 * t));
   const cam = camera as THREE.PerspectiveCamera;
   cam.position.set(0.004 * Math.sin(t * 0.9), 0.003 * Math.sin(t * 0.6 + 1), 1.2 - 0.12 * dolly);
   cam.lookAt(0, 0, 0);
@@ -84,7 +87,7 @@ const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0,
     <KotakContext.Provider value={ctx}>
       <color attach="background" args={[T.langit]} />
       <ambientLight color="#9fb0d8" intensity={0.35} />
-      <spotLight ref={keyRef} color="#ffeedd" intensity={5} position={[0.26, 0.3, 0.3]} angle={0.75} penumbra={1} decay={0} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.002} shadow-normalBias={0.002} shadow-radius={4} shadow-blurSamples={20} shadow-camera-near={0.05} shadow-camera-far={1} />
+      <spotLight ref={keyRef} color="#ffeedd" intensity={5} position={[lampu[0], lampu[1], lampu[2]]} angle={0.75} penumbra={1} decay={0} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.002} shadow-normalBias={0.002} shadow-radius={4} shadow-blurSamples={20} shadow-camera-near={0.05} shadow-camera-far={1} />
       <primitive object={target} />
       {children}
     </KotakContext.Provider>

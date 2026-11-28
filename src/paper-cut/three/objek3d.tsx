@@ -36,9 +36,11 @@ type LembarProps = {
   readonly hidup?: boolean;
   // Langit/latar: tidak melempar dan tidak menerima bayangan.
   readonly tanpaBayangan?: boolean;
+  // Tetap melempar bayangan tapi tidak menerimanya: untuk objek di depan (pekerja, kendaraan) supaya tidak berbulu oleh self-shadow.
+  readonly tanpaTerima?: boolean;
 };
 
-export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, h = RONGGA.h, x = 0, y = 0, geser = 0, hidup = false, tanpaBayangan = false }) => {
+export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, h = RONGGA.h, x = 0, y = 0, geser = 0, hidup = false, tanpaBayangan = false, tanpaTerima = false }) => {
   const { u, cloud, serat } = useKotak();
   const p = useMemo(() => {
     const c = cv(w * PPM, h * PPM), cx = c.getContext("2d")!;
@@ -54,7 +56,7 @@ export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, 
     const map = tex(c);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), paperMat(map, u, cloud, trans));
     mesh.position.z = z;
-    mesh.castShadow = !tanpaBayangan; mesh.receiveShadow = !tanpaBayangan;
+    mesh.castShadow = !tanpaBayangan; mesh.receiveShadow = !tanpaBayangan && !tanpaTerima;
     mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.5, side: THREE.DoubleSide });
     return { mesh, map, ref, lukis };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- lembar dilukis sekali; gerak lewat `geser`/`hidup`
