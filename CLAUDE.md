@@ -66,13 +66,15 @@ Papan tulis hijau (varian navy tersedia) dengan bingkai kayu, garis kapur putih,
 - **Bio Instagram:**
   ```
   Hai, yang lagi penasaran 👋
-  1 pertanyaan, 1 animasi, tiap Selasa, Kamis & Sabtu. Tubuh, alam, sejarah, teknologi.
+  1 pertanyaan, 1 animasi, setiap hari.
+  Tubuh, alam, antariksa, sejarah, teknologi.
   Follow, cari tahu bareng 👇
   ```
-  **Bio TikTok:** `Satu pertanyaan, satu animasi, tiap Selasa, Kamis & Sabtu ✏️ Follow 👇`.
-  **Deskripsi YouTube:** `Animasi edukasi di papan tulis hijau. Tiap video menjawab satu pertanyaan: kenapa, bagaimana, apa, siapa, kapan, atau di mana. Video baru Selasa, Kamis & Sabtu. Topik: tubuh, alam, antariksa, sejarah, teknologi.`
+  **Bio TikTok:** `Satu pertanyaan, satu animasi, tiap hari ✏️ Follow 👇`.
+  **Deskripsi YouTube:** `Animasi edukasi di papan tulis hijau. Tiap video menjawab satu pertanyaan: kenapa, bagaimana, apa, siapa, kapan, atau di mana. Video baru setiap hari. Topik: tubuh, alam, antariksa, sejarah, teknologi.`
 - **Aturan:** akun berdiri sendiri (tanpa tautan atau nama Coderium dan @ganjar_hadiatna, tanpa nama pribadi, tanpa nama karakter di nama akun). Frasa "oh iya ya" tidak lagi dipakai di bio.
-- **Jadwal: 3 video seminggu (Selasa, Kamis, Sabtu).** Siapkan stok 6–9 video sebelum akun dibuka. Bila jadwal berubah, ubah bio di semua platform.
+- **Jadwal: 1 video setiap hari (diputuskan Ganjar 27 Nov 2026 untuk mengejar jam tayang; sebelumnya 3 video seminggu).** Kerjakan per paket mingguan (naskah, VO, render) dan jadwalkan lewat Scheduled content Instagram. Fakta tetap bersumber dan variasi format dijaga (risiko templat YouTube). Evaluasi setelah 14 hari; bila kualitas turun, kembali ke 4–5 video seminggu. Bila jadwal berubah, ubah bio di semua platform.
+- **Data awal Instagram (screenshot Ganjar, 27 Nov 2026):** 17 unggahan, 9,5 ribu views dan 7,4 ribu penonton dalam 30 hari (hampir semuanya non-follower), tetapi hanya 6 follower dan komentar atau send hampir nol. Jangkauan berjalan; kelemahannya konversi follow dan interaksi. Video terbaik: es batu mengapung (2 ribu views, rasio like sekitar 4,4%).
 - **Catatan platform (dicek 13 Nov 2026 dari ringkasan media, bukan teks kebijakan resmi; cek ulang berkala):** TikTok: aktifkan label konten AI untuk video bersuara ElevenLabs. YouTube: konten generik atau berulang berbasis templat berisiko untuk monetisasi, jadi variasikan visual, jenis pertanyaan, dan cara menjelaskan; hindari persona AI yang memberi nasihat medis atau hukum. Instagram: penalti menyasar unggahan ulang konten orang lain, bukan animasi orisinal.
 
 ## Struktur video (wajib, tanpa pengecualian)
