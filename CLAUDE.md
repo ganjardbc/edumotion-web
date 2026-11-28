@@ -51,11 +51,20 @@ Papan tulis hijau (varian navy tersedia) dengan bingkai kayu, garis kapur putih,
 - Objek kapur ada di `src/dark-chalk/objek/`, di luar `src/props`, jadi tidak lewat registry props lama; tinjauan Ganjar tetap perlu.
 
 ## Tema alternatif: Paper-cut Lightbox (ditambah 28 Nov 2026)
+**Default tanpa efek kertas; tema ini (dan `paper-cut-3d` di bawah) hanya bila Ganjar memintanya.**
 Kotak lampu gelap berisi lembar kertas potong yang disinari dari belakang. Acuan: gaya `paper-lantern` ("Paper-cut Lightbox") di `/Users/ganjarhadiatna/Projects/lemo-opuscar/styles/paper-lantern/STYLE.md` (versi aslinya Three.js/WebGL; di sini ditulis ulang dengan SVG + filter). Pilihan per video seperti tema lain: `video:new --tema paper-cut`.
 - **Aturan gaya:** lapis belakang terang dan tembus cahaya, lapis depan gelap dan pekat (tangga nilai = kedalaman, jangan dibalik); satu suhu warna per tumpukan (`TANGGA` di `src/paper-cut/palette.ts`: malam, senja, salju); cahaya hangat + satu aksen; gerak seperti kertas di tongkat (geser, putar, tumbuh dari satu tepi), tanpa squash dan morph.
 - **Pustaka** `src/paper-cut/Kertas.tsx`: `Lapis` (satu lembar: badan berserat + tepi terang atas + bayangan gelap bawah + bayangan jatuh; `geser` untuk paralaks), `lereng` (punggung gunung bersudut), `Cahaya` (cahaya belakang; taruh setelah lapis belakang, sebelum lapis depan), `Nyala` (jendela/bulan berpijar, `nyala` 0..1 = saklar), `kedip`, `Kertas` (gerak kamera halus; dipasang ShortEdu), `LatarKotak`. Demo: komposisi `PaperCut-Demo` (folder Paper-Cut di Studio). Template scene: `scripts/templates/short-edu/scene-paper-cut.tsx.tmpl`.
 - **Belum ada:** pola penjelas (Bandingkan, Langkah, dll.) versi kertas, teks sebagai strip kertas, tokoh siluet bersendi, kedalaman-bidang (DoF). Teks di gambar sementara pakai `Teks` dark-chalk atau caption saja. `check-videos` tidak meminta pola penjelas untuk impor `paper-cut/`.
 - Warna di `src/videos/` tetap dari palet (`TANGGA`/`KOTAK`), bukan hex baru.
+
+## Tema alternatif: Paper-cut 3D (ditambah 28 Nov 2026, percobaan)
+**Default tanpa efek kertas: tema `paper-cut` dan `paper-cut-3d` (efek kertas potong) hanya dipakai bila Ganjar memintanya secara eksplisit; jangan menawarkannya sebagai bawaan atau memilihnya sendiri.** Versi WebGL dari Paper-cut Lightbox, lebih dekat ke paper-lantern: bayangan spot nyata, cahaya belakang menembus tiap lapis menurut `trans`, bloom, DoF opsional. Pilih per video: `video:new --tema paper-cut-3d` (`ShortEdu tema="paper-cut-3d"`; caption memakai tema `paper-cut`).
+- **Stack:** `three`, `@react-three/fiber`, `@remotion/three` (`<ThreeCanvas>`). `remotion.config.ts` sudah memasang `Config.setChromiumOpenGlRenderer("angle")` (tanpa itu WebGL jatuh ke SwiftShader yang sekitar 6x lebih lambat), jadi `remotion render`/`still` tidak perlu flag. Ukuran uji: demo 150 frame ≈ 6 dtk; `BulanBersinar3D` 879 frame (5 scene) ≈ 28 dtk di Mac 10 core, tanpa VO.
+- **Pustaka** `src/paper-cut/three/`: `Kotak3D` (kanvas + spot + cahaya belakang + pascaproses; props `tangga`, `nyala` 0..1, `dolly` 0..1, `sumber`, `bloom`, `kabur`), `Lembar` (satu lapis; `z`, `trans`, `gambar(x)` dalam meter, `geser` untuk paralaks), `gunung`, `potong` (lubang), `Pijar` (jendela berpijar di belakang lubang), `Bulan3D`, `Judul3D` (strip kertas tumbuh dari kiri, `muncul` 0..1), `bahan.ts` (utilitas, `RONGGA`). Demo: `PaperCut3D-Demo` (folder Paper-Cut). Template: `scene-paper-cut-3d.tsx.tmpl`.
+- **Aturan:** tiap scene memasang satu `<Kotak3D>` sendiri (satu konteks WebGL per scene; premount 2 dtk berarti paling banyak dua hidup bersamaan). Koordinat meter, y ke atas, z negatif = jauh (langit -0.14 … depan -0.03). Nilai lapis: belakang terang dan tembus (`trans` ≈ .9), depan gelap dan pekat (≈ .05). Warna dari `TANGGA`. Judul tidak melempar dan tidak menerima bayangan; atas strip di bawah y ≈ 0.19 m (safe zone). Gerak hanya dari `useCurrentFrame()`/`at()`.
+- **Video percobaan:** `BulanBersinar3D` (naskah sama dengan `BulanBersinar`, tanpa VO; 5 scene dengan Pijar `hidup`, Bulan3D, kisi 100 kotak). `Pijar` memakai blending aditif, jadi `nyala=0` = tak terlihat (bukan hitam).
+- **Belum ada:** DoF yang terlihat jelas (bawaan mati), bayangan antarlapis masih tipis, pola penjelas versi 3D, tokoh siluet bersendi, transisi tirai/iris, teks rata kiri pada strip. Belum diuji di video penuh dengan banyak lapis/scene; ukur waktu render dan kestabilan Studio sebelum dipakai produksi. `npm audit` melaporkan kerentanan di dependensi; belum diperiksa asalnya.
 
 ## Audiens dan posisi akun (disepakati Ganjar, 31 Okt 2026)
 - **Audiens:** orang Indonesia usia 15–25 yang penasaran (SMA sampai awal kuliah); materi tetap bisa dipahami anak SMP. Belum menargetkan anak SD (nada dan aturan platform berbeda; perlu dicek dulu).
@@ -90,7 +99,7 @@ Semua video edukasi memakai struktur folder yang sama supaya video baru tidak be
 **Membuat video baru, termasuk saat diminta lewat `/remotion-create`:** jangan membuat proyek baru, jangan menulis komposisi langsung di `Root.tsx`, dan jangan meniru struktur video lain secara manual. Jalankan:
 
 ```bash
-npm run video:new -- <NamaPascalCase> "<Judul>" --topic <tubuh|cuaca|ilmu|planet|sejarah|teknologi|air|alam|ai> --tema <kertas|dark-chalk|paper-cut> [--cast <id,id>] --voice <aldo|zulfa|jefri|nilasari>
+npm run video:new -- <NamaPascalCase> "<Judul>" --topic <tubuh|cuaca|ilmu|planet|sejarah|teknologi|air|alam|ai> --tema <kertas|dark-chalk|paper-cut|paper-cut-3d> [--cast <id,id>] --voice <aldo|zulfa|jefri|nilasari>
 ```
 
 Skrip itu membuat folder berikut dan mendaftarkannya di `src/videos/index.ts` (yang dibaca `Root.tsx`):

@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Tema paper-cut-3d (WebGL): tanpa ini WebGL jatuh ke SwiftShader (software) yang sekitar 6x lebih lambat.
+Config.setChromiumOpenGlRenderer("angle");

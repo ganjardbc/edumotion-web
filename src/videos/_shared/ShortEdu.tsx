@@ -70,10 +70,10 @@ type Props = VideoProps & {
   readonly vo: Voiceover;
   // Warna transisi antar scene (lihat Scene.enter).
   readonly topic?: VideoTopic;
-  // Tema visual: "kertas" (stickman, bawaan) atau "dark-chalk" (papan tulis hijau + garis kapur; lihat src/dark-chalk/README.md).
+  // Tema visual: "kertas" (stickman, bawaan), "paper-cut" (SVG) atau "paper-cut-3d" (WebGL: tiap scene memasang <Kotak3D>, jadi tanpa latar/kamera dari cangkang), atau "dark-chalk" (papan tulis hijau + garis kapur; lihat src/dark-chalk/README.md).
   // Pada dark-chalk, cangkang menggambar papan di belakang dan membungkus tiap scene dengan filter kapur, jadi view scene
   // hanya menggambar isi (tanpa EduBackdrop).
-  readonly tema?: "kertas" | "dark-chalk" | "paper-cut";
+  readonly tema?: "kertas" | "dark-chalk" | "paper-cut" | "paper-cut-3d";
 };
 
 const Body: React.FC<Props> = ({ scenes, renderers, vo, safeZone = false, animatic = false, topic, tema = "kertas" }) => {
@@ -137,7 +137,7 @@ const Body: React.FC<Props> = ({ scenes, renderers, vo, safeZone = false, animat
 
 // Cangkang semua video edumotion (1080x1920, 30 fps): tema, urutan scene, audio VO, dan caption.
 export const ShortEdu: React.FC<Props> = (props) => (
-  <ThemeProvider name={props.tema === "dark-chalk" || props.tema === "paper-cut" ? props.tema : "edumotion"}>
+  <ThemeProvider name={props.tema === "dark-chalk" ? "dark-chalk" : props.tema === "paper-cut" || props.tema === "paper-cut-3d" ? "paper-cut" : "edumotion"}>
     <Body {...props} />
   </ThemeProvider>
 );

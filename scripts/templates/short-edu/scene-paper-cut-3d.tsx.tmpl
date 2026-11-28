@@ -1,0 +1,36 @@
+import type React from "react";
+import { useCurrentFrame } from "remotion";
+import { TANGGA } from "../../../paper-cut/palette";
+import { RONGGA } from "../../../paper-cut/three/bahan";
+import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
+import { gunung, Lembar, Pijar, potong } from "../../../paper-cut/three/objek3d";
+import type { SceneProps } from "../../_shared/types";
+
+// Scene __SCENE__ (__SEGMENT__), tema Paper-cut 3D (Three.js/WebGL). Hanya bergantung pada useCurrentFrame().
+// <Kotak3D> memasang kanvas WebGL, spot atas (bayangan), cahaya belakang, DoF, dan bloom; caption tetap digambar ShortEdu.
+// Urutan = kedalaman (z negatif = jauh): langit -0.14 → jauh -0.10 → tengah -0.065 → Pijar -0.034 → depan -0.03.
+// Lapis belakang terang dan tembus cahaya (trans ≈ .9), depan gelap dan pekat (≈ .05). Warna dari TANGGA, bukan hex baru.
+// Pustaka: src/paper-cut/three/ (Lembar, gunung, potong, Pijar, Bulan3D, Judul3D). Contoh: PaperCut3D-Demo di Studio.
+// Picu gerak dengan at(kata) dari props (frame saat narator mengucapkan kata itu), bukan pecahan durasi.
+const T = TANGGA.malam;
+const hw = RONGGA.w / 2 + 0.05;
+
+export const __SCENE__: React.FC<SceneProps> = ({ frames }) => {
+  const frame = useCurrentFrame();
+  const nyala = Math.min(1, frame / 30);
+  return (
+    <Kotak3D tangga="malam" nyala={nyala} dolly={frame / frames}>
+      <Lembar z={-0.14} trans={0.9} w={RONGGA.w * 1.5} h={RONGGA.h * 1.5} tanpaBayangan gambar={(x) => { x.fillStyle = T.langit; x.fillRect(-RONGGA.w, -RONGGA.h, RONGGA.w * 2, RONGGA.h * 2); }} />
+      <Lembar z={-0.1} trans={0.75} gambar={(x) => gunung(x, [[-hw, -0.02], [-0.1, 0.1], [-0.02, -0.01], [0.06, 0.14], [0.14, 0], [hw, 0.08]], T.jauh)} />
+      <Pijar z={-0.034} nyala={nyala} bentuk={(x) => x.fillRect(-0.02, -0.245, 0.04, 0.032)} />
+      <Lembar
+        z={-0.03}
+        trans={0.06}
+        gambar={(x) => {
+          gunung(x, [[-hw, -0.2], [-0.1, -0.18], [0.1, -0.21], [hw, -0.19]], T.depan);
+          potong(x, () => x.fillRect(-0.02, -0.245, 0.04, 0.032));
+        }}
+      />
+    </Kotak3D>
+  );
+};
