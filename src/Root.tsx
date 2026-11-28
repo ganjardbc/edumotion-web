@@ -11,6 +11,7 @@ import { PAPAN_AWAN, PapanAwan } from "./dark-chalk/PapanAwan";
 import { DARK_CHALK_GANJAR, PapanGanjar } from "./dark-chalk/PapanGanjar";
 import { DARK_CHALK_GARIS, PapanGanjarGaris } from "./dark-chalk/PapanGanjarGaris";
 import { TEKSTUR, TeksturPapan } from "./dark-chalk/TeksturPapan";
+import { PAPER_CUT_DEMO, PaperCutDemo } from "./paper-cut/PaperCutDemo";
 import { EXPLAINERS_DEMO, EXPLAINERS_DEMO_DURATION, ExplainersDemo } from "./explainers/ExplainersDemo";
 import { THUMBNAIL_DEMO, ThumbnailDemo } from "./explainers/ThumbnailDemo";
 import { PROPS_DEMO, PropsDemo } from "./props/PropsDemo";
@@ -52,6 +53,10 @@ export const RemotionRoot: React.FC = () => (
       <Still id="DarkChalk-Bingkai" component={BingkaiKayu} width={BINGKAI.width} height={BINGKAI.height} />
       <Still id="DarkChalk-TeksturNavy" component={TeksturPapan} width={TEKSTUR.width} height={TEKSTUR.height} defaultProps={{ varian: "navy" as const }} />
       <Still id="DarkChalk-TeksturHijau" component={TeksturPapan} width={TEKSTUR.width} height={TEKSTUR.height} defaultProps={{ varian: "hijau" as const }} />
+    </Folder>
+
+    <Folder name="Paper-Cut">
+      <Composition {...spek(PAPER_CUT_DEMO, PAPER_CUT_DEMO.durationInFrames)} component={PaperCutDemo} />
     </Folder>
 
     <Folder name="Demo">

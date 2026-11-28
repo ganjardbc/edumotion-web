@@ -1,0 +1,21 @@
+import type React from "react";
+import { Cahaya, Lapis, Nyala } from "../../../paper-cut/Kertas";
+import { TANGGA } from "../../../paper-cut/palette";
+import type { SceneProps } from "../../_shared/types";
+
+// Scene __SCENE__ (__SEGMENT__), tema Paper-cut Lightbox. Hanya bergantung pada useCurrentFrame().
+// ShortEdu sudah menggambar kotak gelap, defs filter, gerak kamera halus, dan caption: view hanya menggambar lapis kertas.
+// Urutan gambar = kedalaman: langit → jauh → tengah → <Cahaya/> → depan. Warna dari TANGGA (palette.ts), bukan hex baru.
+// Bentuk di dalam <Lapis isi={(w) => ...}>: gambar dengan warna `w`. Contoh: src/paper-cut/PaperCutDemo.tsx.
+// Picu gerak dengan at(kata) dari props (frame saat narator mengucapkan kata itu), bukan pecahan durasi.
+const T = TANGGA.malam;
+
+export const __SCENE__: React.FC<SceneProps> = () => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    <rect width={1080} height={1920} fill={T.langit} />
+    <Lapis warna={T.jauh} isi={(w) => <rect x={0} y={1100} width={1080} height={820} fill={w} />} />
+    <Cahaya x={540} y={900} warna={T.cahaya} />
+    <Lapis warna={T.depan} isi={(w) => <rect x={0} y={1500} width={1080} height={420} fill={w} />} />
+    <Nyala warna={T.cahaya} isi={(w) => <rect x={480} y={1560} width={120} height={90} fill={w} />} />
+  </svg>
+);

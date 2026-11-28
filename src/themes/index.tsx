@@ -2,11 +2,12 @@ import { createContext, useContext } from "react";
 import type React from "react";
 import { darkChalk } from "./dark-chalk";
 import { edumotion } from "./edumotion";
+import { paperCut } from "./paper-cut";
 import type { Theme, ThemeName } from "./types";
 
 export type { Theme, ThemeName };
 
-const themes: Record<ThemeName, Theme> = { edumotion, "dark-chalk": darkChalk };
+const themes: Record<ThemeName, Theme> = { edumotion, "dark-chalk": darkChalk, "paper-cut": paperCut };
 
 const ThemeContext = createContext<Theme>(edumotion);
 

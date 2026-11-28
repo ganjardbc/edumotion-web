@@ -1,4 +1,4 @@
-export type ThemeName = "edumotion" | "dark-chalk";
+export type ThemeName = "edumotion" | "dark-chalk" | "paper-cut";
 
 type Bezier = readonly [number, number, number, number];
 
