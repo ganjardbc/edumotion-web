@@ -38,16 +38,18 @@ type LembarProps = {
   readonly tanpaBayangan?: boolean;
   // Tetap melempar bayangan tapi tidak menerimanya: untuk objek di depan (pekerja, kendaraan) supaya tidak berbulu oleh self-shadow.
   readonly tanpaTerima?: boolean;
+  // Piksel kanvas per meter (bawaan PPM). Naikkan untuk lembar kecil yang perlu tepi tajam (awan, pohon, tokoh).
+  readonly ppm?: number;
 };
 
-export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, h = RONGGA.h, x = 0, y = 0, geser = 0, hidup = false, tanpaBayangan = false, tanpaTerima = false }) => {
+export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, h = RONGGA.h, x = 0, y = 0, geser = 0, hidup = false, tanpaBayangan = false, tanpaTerima = false, ppm = PPM }) => {
   const { u, cloud, serat } = useKotak();
   const p = useMemo(() => {
-    const c = cv(w * PPM, h * PPM), cx = c.getContext("2d")!;
+    const c = cv(w * ppm, h * ppm), cx = c.getContext("2d")!;
     const ref = { g: gambar };
     const lukis = () => {
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, c.width, c.height); cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1;
-      cx.setTransform(PPM, 0, 0, -PPM, c.width / 2, c.height / 2);
+      cx.setTransform(ppm, 0, 0, -ppm, c.width / 2, c.height / 2);
       ref.g(cx);
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1;
       finish(c, serat);
