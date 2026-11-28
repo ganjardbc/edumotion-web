@@ -53,7 +53,7 @@ Dasar: data Instagram 27 Nov 2026 menunjukkan jangkauan berjalan tetapi follow d
 6. Referensi ilmiah singkat ditulis di caption, bukan di narasi.
 
 **Kejujuran dan sumber (wajib):**
-- Legenda diawali "konon"; versinya banyak, jadi pilih alur yang bersumber dan buang detail gelap atau sensitif.
+- Legenda diawali "konon"; versinya banyak, jadi pilih alur yang bersumber. Detail gelap atau sensitif dibuang, kecuali inti alur yang diminta Ganjar (mis. Sangkuriang jatuh cinta pada ibunya tanpa mengenalinya), yang disebut singkat tanpa gambaran eksplisit.
 - Klaim ilmiah yang belum pasti ditulis "diduga" atau "kemungkinan"; jangan dijadikan fakta demi alur cerita.
 - Angka yang berbeda antar sumber (mis. umur letusan) tidak disebut.
 - Tafsiran seperti "legenda adalah ingatan leluhur" hanya boleh sebagai pertanyaan, bukan pernyataan.
@@ -74,9 +74,9 @@ Masalah yang dihindari: gambar jelek, tata letak berantakan, visual tidak nyambu
 ## Arah visual dan branding (diputuskan Ganjar, 28 Nov 2026)
 Ganjar memilih **beralih penuh ke gaya paper-cut lightbox untuk semua video baru** (versi 3D di `src/paper-cut/three/`), sambil mempertahankan identitas **papan tulis** lewat unsur penanda, bukan lewat gaya gambar.
 - **Bawaan video baru:** `--tema paper-cut-3d`. Video lama (kertas berpetak, Dark Chalk) tidak diubah kecuali diminta.
-- **Penanda papan tulis (rencana, belum diuji di render):** teks judul berkapur (`Teks` dark-chalk atau strip kertas `Judul3D`), plakat kayu berpapan tulis untuk nama seri, tanda air kapur dan kartu penutup `@dipapantulis`. Plakat sebagai overlay 2D di atas `ThreeCanvas` belum diuji. Nama seri (sementara "Legenda Nusantara") belum diputuskan.
+- **Penanda papan tulis (rencana, belum diuji di render):** teks judul berkapur (`Teks` dark-chalk atau strip kertas `Judul3D`), plakat kayu berpapan tulis untuk nama seri, tanda air kapur dan kartu penutup `@dipapantulis`. Plakat sebagai overlay 2D di atas `ThreeCanvas` belum diuji. Nama seri legenda: **Legenda vs Sains** (diputuskan Ganjar, 28 Nov 2026; plakat "Legenda vs Sains · 01").
 - **Dua dunia lewat tangga warna:** bagian legenda memakai tangga `malam`, bagian sains `senja`; pergantian dunia = pergantian scene (tiap scene punya `Kotak3D` sendiri), dengan lampu padam sebentar pada kata "Tapi".
-- **Tokoh siluet:** hanya bila Ganjar mengizinkan untuk video itu (cerita bertokoh seperti legenda butuh). Rig `Pekerja` di `src/videos/RelKeretaDipasang/assets/kit.tsx` dapat dipinjam.
+- **Tokoh siluet:** diizinkan Ganjar (28 Nov 2026) untuk video cerita bertokoh, berupa siluet kertas yang menyesuaikan karakter ceritanya, tidak berbicara; video non-cerita tetap tanpa tokoh kecuali diminta. Rig `Pekerja` di `src/videos/RelKeretaDipasang/assets/kit.tsx` dapat dipinjam.
 - **Risiko yang sudah diketahui:** biaya produksi harian lebih besar daripada tema lama; `Lembar` belum punya rotasi; teks di dalam gambar belum ada selain `Judul3D`/`Teks`; belum ada pola penjelas versi kertas; waktu render dan kestabilan Studio untuk video banyak scene belum diukur. Bila jadwal harian tidak terkejar, kembali ke tema yang lebih murah (diskusikan dengan Ganjar).
 
 ## Tema alternatif: Dark Chalk Storytelling (dicoba 12 Nov 2026)

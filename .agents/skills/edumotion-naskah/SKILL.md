@@ -37,7 +37,7 @@ Aturan dan alasannya ada di `CLAUDE.md` bagian "Metodologi cerita"; ini cara men
 - **Hook di depan, kerangka sesudahnya**: kata "Dahulu" atau "Bayangkan" tidak boleh menjadi kalimat pertama.
 - **Payoff cerita** boleh tidak diawali "Jadi"; pada legenda vs sains, pakai dua kalimat sejajar ("Menurut legenda, … Menurut sains, …").
 - **Alasan follow di detik 20–25**: satu kalimat pendek yang menjanjikan lanjutan atau seri; pasang tag `@dipapantulis` kecil di sudut. Cta berupa pertanyaan tentang penonton ("Dongeng, atau ingatan?") ditambah "Follow untuk …".
-- **Kejujuran:** legenda diawali "konon" dan tanpa detail gelap; klaim yang belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut; tafsiran ("ingatan leluhur") hanya sebagai pertanyaan; skenario pengandaian tidak menambah fakta yang tidak ada di sumber.
+- **Kejujuran:** legenda diawali "konon", detail gelap dibuang (inti alur yang diminta Ganjar boleh disebut singkat, tanpa gambaran eksplisit); klaim yang belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut; tafsiran ("ingatan leluhur") hanya sebagai pertanyaan; skenario pengandaian tidak menambah fakta yang tidak ada di sumber.
 - **Sumber sekunder** (artikel, Wikipedia) dicek ke makalah atau lembaga aslinya sebelum produksi; sisanya "belum terverifikasi".
 - Tulis bagian "Kerangka cerita" di `script.md` (nama kerangka + satu baris pemetaan scene ke tahap cerita) dan catat di `README.md` video apa yang berbeda dari video sebelumnya, supaya hasil retensi bisa dibandingkan.
 
