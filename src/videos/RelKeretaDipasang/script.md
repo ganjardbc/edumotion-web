@@ -1,7 +1,7 @@
 # Bagaimana Rel Kereta Dipasang?
 
 Topik: teknologi · Tema: paper-cut-3d · Suara: narator (aldo) · Karakter di layar: (tanpa cast) (tanpa karakter kecuali diminta Ganjar)
-Status naskah: draf sampel tema paper-cut-3d (menunggu persetujuan Ganjar; VO belum dibuat)
+Status naskah: draf sampel tema paper-cut-3d (menunggu persetujuan Ganjar; VO Aldo dibuat 28 Nov 2026)
 
 Struktur (format baru, 13 Nov 2026): Hook (satu pertanyaan 5W1H) → Penjelasan → Payoff → Ajakan. Tanpa tebak-tebakan. Setup dan Twist hanya bila Ganjar memintanya.
 Pertanyaan Hook (5W1H): Bagaimana rel kereta dipasang?
@@ -48,23 +48,22 @@ Urutan kerja (kerikil/balas → bantalan → rel → penambat → sambung/las da
 
 ## Caption unggahan dan tag
 
-Isi setelah fakta dicek dan sebelum video dinyatakan siap (bukan caption di layar). Untuk Instagram, TikTok, dan YouTube Shorts. Handle akun `@dipapantulis`.
+Untuk Instagram, TikTok, dan YouTube Shorts. Handle akun `@dipapantulis`. Isi caption hanya dari narasi; urutan kerja belum dicek ke sumber resmi (lihat "Fakta dan sumber"), jadi jangan menambah klaim.
 
 **Caption (Instagram dan TikTok)**
 ```
-<Pertanyaan Hook> <satu emoji>
+Bagaimana rel kereta dipasang? 🚆
 
-<Jawaban dalam 2–4 kalimat, hanya yang ada di narasi dan tabel fakta.>
+Pertama, tanah diratakan lalu ditimbun kerikil yang menahan berat kereta. Pekerja lalu menata bantalan di atas kerikil, dan rel baja diletakkan di atasnya. Baut dan penambat mengunci rel ke bantalan. Setelah rel disambung dan diuji, kereta pun lewat.
 
-<Pertanyaan Cta, mengundang komentar.> Tulis di komentar 👇
+Rute kereta mana yang paling kamu suka? Tulis di komentar 👇
 
-Follow @dipapantulis, 1 pertanyaan 1 animasi tiap Selasa, Kamis & Sabtu ✏️
+Follow @dipapantulis, 1 pertanyaan 1 animasi tiap hari ✏️
 ```
 
-**Tag**
-`#<topik> #<kata kunci> ... #faktaunik #animasiedukasi #belajarsains #tahukahkamu #dipapantulis` (sekitar 10)
+**Tag:** #relkereta #kereta #keretaapi #teknik #konstruksi #teknologi #faktaunik #animasiedukasi #tahukahkamu #dipapantulis
 
-**Judul YouTube Shorts:** <Pertanyaan Hook> #shorts
-**Tag YouTube (kolom tag):** <kata kunci dipisah koma, 6–8 butir>
+**Judul YouTube Shorts:** Bagaimana rel kereta dipasang? #shorts
+**Tag YouTube (kolom tag):** rel kereta, kereta api, bantalan rel, kerikil balas, konstruksi rel, teknologi, fakta unik
 
-Catatan: TikTok: aktifkan label konten AI (VO ElevenLabs). Jangan membocorkan jawaban Cta; jangan menambah klaim yang tidak ada di tabel fakta.
+Catatan: TikTok: aktifkan label konten AI (VO ElevenLabs). Sematkan pertanyaan Cta sebagai komentar. Jangan membocorkan jawaban Cta (tidak ada jawaban tunggal).
