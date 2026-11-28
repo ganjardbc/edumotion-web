@@ -1,7 +1,8 @@
 import type React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
-import { JudulKapur, Plakat, Sorot, Vinyet } from "../../../paper-cut/three/pola";
+import { Judul3D } from "../../../paper-cut/three/objek3d";
+import { Plakat, Vinyet } from "../../../paper-cut/three/pola";
 import type { SceneProps } from "../../_shared/types";
 import { awan, Depan, ease, Langit, LapisPx, Matahari, Orang, TANGGA, WARNA } from "../assets/kit";
 
@@ -13,7 +14,6 @@ export const Hook: React.FC<SceneProps> = ({ frames, at }) => {
   const frame = useCurrentFrame();
   const nyala = ease(frame, 0, 24);
   const tendang = ease(frame, at("menendang"), 14);
-  const judul = ease(frame, 4, 18);
   const plakat = ease(frame, 18, 14);
   return (
     <AbsoluteFill>
@@ -30,10 +30,13 @@ export const Hook: React.FC<SceneProps> = ({ frames, at }) => {
         }} />
         <Orang x={330} y={1245} t={frame} aksi="tendang" k={tendang} arah={1} tinggi={135} warna={T.depan} z={-0.06} />
         <Depan tanah={T.depan} pohon={T.pohon} atas={1590} />
+        {/* Judul strip kertas seperti video paper-cut lain; penuh sejak frame 1 (sampul). */}
+        <Judul3D teks="Siapa yang" muncul={1} y={0.165} w={0.26} />
+        <Judul3D teks="menendang perahu" muncul={1} y={0.11} w={0.26} />
+        <Judul3D teks="sebesar gunung?" muncul={1} y={0.055} w={0.26} />
       </Kotak3D>
       <Vinyet />
-      <JudulKapur muncul={judul} baris={["Siapa yang menendang", <>perahu sebesar <Sorot>gunung</Sorot>?</>]} />
-      <Plakat muncul={plakat} teks="Legenda vs Sains · 01" />
+      <Plakat muncul={plakat} teks="Legenda vs Sains · 01" atas={870} />
     </AbsoluteFill>
   );
 };
