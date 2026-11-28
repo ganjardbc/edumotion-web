@@ -25,7 +25,6 @@ import { VIDEO as TangkubanParahuPerahu } from "./TangkubanParahuPerahu";
 import { VIDEO as SesarLembang } from "./SesarLembang";
 import { VIDEO as BulanBersinar } from "./BulanBersinar";
 import { VIDEO as RelKeretaDipasang } from "./RelKeretaDipasang";
-import { VIDEO as BulanBersinar3D } from "./BulanBersinar3D";
 import { VIDEO as TangkubanParahuLegenda } from "./TangkubanParahuLegenda";
 import { VIDEO as BumiBerhenti } from "./BumiBerhenti";
 // @videos:imports
@@ -59,7 +58,6 @@ export const VIDEOS: ReadonlyArray<VideoEntry> = [
   SesarLembang,
   BulanBersinar,
   RelKeretaDipasang,
-  BulanBersinar3D,
   TangkubanParahuLegenda,
   BumiBerhenti,
   // @videos:list
