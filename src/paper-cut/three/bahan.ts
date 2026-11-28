@@ -69,10 +69,13 @@ export const cloudCanvas = (): HTMLCanvasElement => {
   return (cloudC = c);
 };
 
-// Serat + tepi atas terang + tepi bawah gelap (ruang piksel).
-export const finish = (c: HTMLCanvasElement): HTMLCanvasElement => {
+// Serat (opsional) + tepi atas terang + tepi bawah gelap (ruang piksel).
+// `serat` false (bawaan): tanpa serat kertas; hanya tepi atas terang dan tepi bawah gelap.
+export const finish = (c: HTMLCanvasElement, serat = false): HTMLCanvasElement => {
   const x = c.getContext("2d")!, w = c.width, h = c.height;
+  if (serat) {
   x.save(); x.globalCompositeOperation = "source-atop"; x.globalAlpha = 0.9; x.fillStyle = x.createPattern(grain(), "repeat")!; x.fillRect(0, 0, w, h); x.restore();
+  }
   const band = (dy: number, col: string, blur: number) => {
     const t = cv(w, h), y = t.getContext("2d")!;
     y.drawImage(c, 0, 0); y.globalCompositeOperation = "destination-out"; y.drawImage(c, 0, dy);
@@ -97,10 +100,10 @@ export const paperMat = (map: THREE.Texture, u: U, cloud: THREE.Texture, trans: 
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, own);
     s.vertexShader = "varying vec3 vWP;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.)).xyz;");
-    s.fragmentShader = "varying vec3 vWP; uniform vec3 uLight, uLightCol; uniform float uLightR, uLit, uTrans, uFloor; uniform sampler2D tCloud;\n" +
+    s.fragmentShader = "varying vec3 vWP; uniform vec3 uLight, uLightCol; uniform float uLightR, uLit, uTrans, uFloor, uMottle; uniform sampler2D tCloud;\n" +
       s.fragmentShader.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
         { float d = length(vWP.xy - uLight.xy); float fall = mix(uFloor, 1., exp(-d*d/(uLightR*uLightR)));
-          float g = texture2D(tCloud, vMapUv * 7.).r;
+          float g = mix(.5, texture2D(tCloud, vMapUv * 7.).r, uMottle);
           totalEmissiveRadiance += diffuseColor.rgb * uLightCol * (uTrans * uLit * fall * (.35 + 1.3 * g)); }`);
   };
   m.customProgramCacheKey = () => "paperT3";

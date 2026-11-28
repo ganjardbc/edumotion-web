@@ -38,11 +38,13 @@ export const Lapis: React.FC<{
   readonly geser?: number;
   readonly tepi?: string;
   readonly bayang?: boolean;
-}> = ({ warna, isi, geser = 0, tepi = "rgba(255, 214, 150, 0.55)", bayang = true }) => (
+  // Serat kertas: bawaan mati; hidupkan hanya bila diminta.
+  readonly serat?: boolean;
+}> = ({ warna, isi, geser = 0, tepi = "rgba(255, 214, 150, 0.55)", bayang = true, serat = false }) => (
   <g transform={`translate(${geser} 0)`} filter={bayang ? "url(#kertas-bayang)" : undefined}>
     <g transform="translate(0 5)">{isi("rgba(0, 0, 0, 0.55)")}</g>
     <g transform="translate(0 -4)">{isi(tepi)}</g>
-    <g filter="url(#kertas-serat)">{isi(warna)}</g>
+    <g filter={serat ? "url(#kertas-serat)" : undefined}>{isi(warna)}</g>
   </g>
 );
 

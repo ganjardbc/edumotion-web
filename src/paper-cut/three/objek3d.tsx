@@ -34,9 +34,9 @@ type LembarProps = {
 };
 
 export const Lembar: React.FC<LembarProps> = ({ z, trans, gambar, w = RONGGA.w, h = RONGGA.h, geser = 0, tanpaBayangan = false }) => {
-  const { u, cloud } = useKotak();
+  const { u, cloud, serat } = useKotak();
   const mesh = useMemo(() => {
-    const map = tex(finish(paint(w, h, gambar)));
+    const map = tex(finish(paint(w, h, gambar), serat));
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), paperMat(map, u, cloud, trans));
     m.position.z = z;
     m.castShadow = !tanpaBayangan; m.receiveShadow = !tanpaBayangan;
@@ -111,12 +111,12 @@ export const Bulan3D: React.FC<{ readonly x: number; readonly y: number; readonl
 // texture.repeat.x berubah bersama supaya huruf tidak gepeng. Judul di depan: tidak melempar dan tidak menerima bayangan.
 // Tinggi 0.05 m ≈ 190 px di layar; baris paling banyak ~14 huruf. Atas strip harus di bawah y ≈ 0.19 (safe zone 220 px).
 export const Judul3D: React.FC<{ readonly teks: string; readonly muncul: number; readonly y?: number; readonly w?: number; readonly h?: number; readonly z?: number }> = ({ teks, muncul, y = 0.15, w = 0.22, h = 0.05, z = 0.01 }) => {
-  const { u, cloud, tangga } = useKotak();
+  const { u, cloud, tangga, serat } = useKotak();
   const s = useMemo(() => {
     const map = tex(finish(paint(w, h, (x) => {
       x.fillStyle = KOTAK.teks; x.fillRect(-w / 2, -h / 2, w, h);
       x.save(); x.scale(0.001, -0.001); x.font = `${h * 0.54 * 1000}px ${FONT_KAPUR}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = tangga.depan; x.fillText(teks, 0, 0); x.restore();
-    })));
+    }), serat));
     const geo = new THREE.PlaneGeometry(w, h); geo.translate(w / 2, 0, 0);
     const mesh = new THREE.Mesh(geo, paperMat(map, u, cloud, 0.12));
     mesh.position.set(-w / 2, y, z);

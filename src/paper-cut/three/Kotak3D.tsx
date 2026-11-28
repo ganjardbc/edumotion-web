@@ -16,7 +16,7 @@ import { useFontKapur } from "../../dark-chalk/font";
 import { KOTAK, TANGGA, type NamaTangga } from "../palette";
 import { cloudCanvas, type U } from "./bahan";
 
-export type KotakCtx = { readonly u: U; readonly cloud: THREE.Texture; readonly tangga: (typeof TANGGA)[NamaTangga] };
+export type KotakCtx = { readonly serat: boolean; readonly u: U; readonly cloud: THREE.Texture; readonly tangga: (typeof TANGGA)[NamaTangga] };
 const KotakContext = createContext<KotakCtx | null>(null);
 export const useKotak = (): KotakCtx => {
   const c = useContext(KotakContext);
@@ -35,10 +35,12 @@ export type Kotak3DProps = {
   // Pascaproses: kekuatan bloom (bawaan 0.28) dan bukaan DoF (0 = mati).
   readonly bloom?: number;
   readonly kabur?: number;
+  // Efek serat kertas (tekstur serat + bintik tembus cahaya). Bawaan mati; hidupkan hanya bila diminta.
+  readonly serat?: boolean;
   readonly children: React.ReactNode;
 };
 
-const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0, sumber = [0.04, -0.02], bloom = 0.28, kabur = 0, children }) => {
+const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0, sumber = [0.04, -0.02], bloom = 0.28, kabur = 0, serat = false, children }) => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const { gl, scene, camera, size } = useThree();
@@ -48,9 +50,9 @@ const Dunia: React.FC<Kotak3DProps> = ({ tangga = "malam", nyala = 1, dolly = 0,
     const cloud = new THREE.CanvasTexture(cloudCanvas());
     cloud.wrapS = cloud.wrapT = THREE.RepeatWrapping;
     const u: U = {
-      uLight: { value: new THREE.Vector3(sumber[0], sumber[1], -0.12) }, uLightR: { value: 0.2 }, uLightCol: { value: new THREE.Color(T.cahaya) }, uLit: { value: 1 }, uFloor: { value: 0.2 },
+      uLight: { value: new THREE.Vector3(sumber[0], sumber[1], -0.12) }, uLightR: { value: 0.2 }, uLightCol: { value: new THREE.Color(T.cahaya) }, uLit: { value: 1 }, uFloor: { value: 0.2 }, uMottle: { value: serat ? 1 : 0 },
     };
-    return { u, cloud, tangga: T };
+    return { u, cloud, tangga: T, serat };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sumber/tangga dibaca sekali; ganti tangga = pindah tempat (scene lain)
   }, []);
 
