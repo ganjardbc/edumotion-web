@@ -86,7 +86,8 @@ const Body: React.FC<Props> = ({ scenes, renderers, vo, safeZone = false, animat
       {kapur ? (
         <>
           <KapurFilter />
-          <PapanBackdrop varian="hijau" />
+          {/* Tanpa bingkai kayu (diputuskan Ganjar, 30 Nov 2026): papan tulis hijau penuh sampai tepi layar. */}
+          <PapanBackdrop varian="hijau" bingkai={false} />
           <DebuMelayang />
         </>
       ) : null}

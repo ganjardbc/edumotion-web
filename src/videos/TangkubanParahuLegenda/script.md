@@ -1,47 +1,51 @@
-# Siapa yang menendang perahu sebesar gunung?
+# Apa benar Sangkuriang membuat gunung ini?
 
-Topik: alam · Tema: paper-cut-3d · Suara: narator (Aldo) · Tokoh di layar: siluet kertas Sangkuriang dan Dayang Sumbi (diizinkan Ganjar, 28 Nov 2026; tidak berbicara, hanya bergerak; berwarna hangat krem/oranye, bukan hitam, supaya terbaca di depan latar)
-Status naskah: draf, menunggu persetujuan Ganjar (28 Nov 2026). Seri: **Legenda vs Sains · 01**.
+Topik: alam · Tema: **dark-chalk** (dialihkan dari paper-cut-3d atas permintaan Ganjar, 30 Nov 2026) · Suara: narator (Aldo) · Tokoh di layar: figur garis kapur Sangkuriang (kecil, tidak berbicara; izin tokoh dari 28 Nov 2026 perlu dikonfirmasi ulang untuk gaya kapur)
+Status naskah: **draf revisi, menunggu persetujuan Ganjar** (30 Nov 2026). Seri: **Legenda vs Sains · 01**. VO lama (naskah 28 Nov) sudah ada di `voiceover/`; narasi berubah, jadi harus dibuat ulang **hanya dengan persetujuan Ganjar** (kredit berbayar).
 
-Struktur: Hook (pertanyaan 5W1H) → Explain1–4 → Kunci → Payoff → Cta. Perkiraan 55 detik (sekitar 136 kata). Scene Kunci ditambah manual di `scenes.ts` setelah naskah disetujui.
-Pertanyaan Hook: Siapa yang menendang perahu sebesar gunung?
-Kerangka cerita: **Legenda vs sains** (dua dunia). Legenda mengikuti Story Spine ringkas: Dahulu (Sangkuriang diusir) → Sampai suatu hari (kembali bertahun-tahun kemudian, jatuh cinta pada ibunya tanpa mengenalinya, diberi syarat mustahil) → Karena itu (bendung sungai dan buat perahu) → Akhirnya (fajar palsu, perahu ditendang jadi gunung). Lalu "Tapi" → sains (sekitar 60% durasi) → Payoff menyandingkan keduanya.
-Alasan follow (detik ±19–22): "Ini seri Legenda vs Sains. Follow, lalu lihat jawaban sainsnya." plus plakat seri dan tag `@dipapantulis` di sudut.
-Beda dari video sebelumnya (untuk membandingkan retensi): hook berupa pertanyaan tokoh, cerita dulu baru sains, dua dunia warna, alasan follow di tengah, gaya visual paper-cut 3D (dua perubahan sekaligus: kerangka dan gaya; catat saat membaca hasil).
+Struktur: Hook (pertanyaan 5W1H) → Explain1–3 → Kunci → Payoff → Cta. Perkiraan 43 detik (sekitar 105 kata; kecepatan bicara belum diukur dari suara Aldo).
+Pertanyaan Hook: Apa benar Sangkuriang membuat gunung ini? (6 kata)
+Alternatif hook (bila Ganjar mau): B "Gunung ini sebenarnya apa?" (4 kata); C "Kenapa gunung ini mirip perahu?" (5 kata).
+Kerangka cerita: **Legenda vs sains** (dua dunia), legenda diringkas jadi sekitar 8–9 detik supaya sains datang lebih cepat.
+
+**Catatan 30 Nov 2026 (Ganjar):** scene yang bisa dianimasikan kini dianimasikan bergerak patah-patah (Explain1: Sangkuriang berjalan, marah, menendang, perahu mendarat tertelungkup di lahan kosong lalu menjadi gunung; Explain2: Gunung Sunda meletus, runtuh, gunung kecil tumbuh; Explain3: sungai mengalir, endapan membendung, danau menggenang). Narasi tidak berubah. Ini **perubahan gabungan** (hook baru + gerak), jadi penyebab hasil retensi tidak bisa dipisahkan.
+
+Variabel uji (satu per video): **pembukaan sekitar 12 detik** (hook baru + legenda diringkas). Perubahan lain dari video-video sebelumnya yang tidak bisa dipisahkan: topik dan kerangka legenda-lalu-sains. Pembanding: median retensi TikTok detik 3 = 52% dan detik 6 = 37% (enam video, 30 Nov 2026), rata-rata tonton, follower baru. Dibaca sekitar 7 hari setelah tayang. Gaya visual **sama** dengan video Dark Chalk sebelumnya (bukan variabel).
+Alasan follow: **tidak** dimasukkan di narasi (diuji terpisah di video berikutnya); kartu penutup visual saja ("Legenda vs Sains · 02, segera" + `@dipapantulis`).
 
 ## Naskah
 
 | Scene | Narasi (narator) | Dur (dtk) | SFX |
 |---|---|---|---|
-| Hook | "Siapa yang menendang perahu sebesar gunung?" | 3 | – |
-| Explain1 | "Konon, Sangkuriang diusir ibunya, Dayang Sumbi. Bertahun-tahun kemudian ia kembali dan jatuh cinta pada ibunya, tanpa mengenalinya. Dayang Sumbi memberi syarat mustahil. Bendung sungai dan buat perahu dalam semalam." | 12 | – |
-| Explain2 | "Hampir berhasil, ia ditipu fajar palsu. Murka, ia menendang perahunya hingga terbalik, dan jadilah Gunung Tangkuban Parahu. Ini seri Legenda vs Sains. Follow, lalu lihat jawaban sainsnya." | 11 | tendang (satu cue) |
-| Explain3 | "Tapi sains punya jawaban lain. Dulu ada Gunung Sunda purba. Gunung itu runtuh akibat letusan dahsyat. Dari kaldera itu, Tangkuban Parahu tumbuh dan masih aktif." | 10 | – |
+| Hook | "Apa benar Sangkuriang membuat gunung ini?" | 3 | – |
+| Explain1 | "Kata legenda, Sangkuriang marah dan menendang perahunya. Perahu itu terbalik dan menjadi gunung. Karena itu namanya Tangkuban Parahu, perahu terbalik." | 9 | tendang (satu cue) |
+| Explain2 | "Tapi sains punya cerita lain. Dulu ada Gunung Sunda purba. Gunung itu runtuh akibat letusan dahsyat. Dari kaldera itu, Tangkuban Parahu tumbuh dan masih aktif." | 11 | – |
 | Kunci | "Letusan terakhirnya pada tahun dua ribu sembilan belas, berupa letusan uap." | 4 | – |
-| Explain4 | "Endapan letusan Gunung Sunda diduga membendung Sungai Citarum. Airnya menggenang menjadi Danau Bandung purba." | 6 | – |
-| Payoff | "Menurut legenda, Sangkuriang. Menurut sains, letusan Gunung Sunda." | 5 | – |
+| Explain3 | "Endapan letusan Gunung Sunda diduga membendung Sungai Citarum. Airnya menggenang menjadi Danau Bandung purba." | 6 | – |
+| Payoff | "Menurut legenda, Sangkuriang. Menurut sains, letusan Gunung Sunda." | 5 | tada |
 | Cta | "Legenda itu dongeng, atau ingatan leluhur tentang alam? Tulis di komentar." | 5 | – |
 
-## Brief visual
+Perubahan dari naskah 28 Nov: latar cerita Dayang Sumbi, syarat mustahil, dan fajar palsu dibuang dari narasi (legenda jadi 3 kalimat); kalimat ajakan follow di tengah dibuang; Explain4 menjadi Explain3.
 
-Tangga warna: legenda (Hook, Explain1–2) = `malam`; sains (Explain3 sampai Cta) = `senja`. Pergantian dunia = pergantian scene (tiap scene punya `Kotak3D` sendiri): lampu padam sebentar (`nyala` turun lalu naik) di awal Explain3 pada kata "Tapi". Pola: belum ada pola penjelas versi kertas, jadi kolom Pola berisi deskripsi adegan.
+## Brief visual (Dark Chalk)
 
-| Scene | Pola | Judul (≤6 kata, satu kata disorot) | Objek utama | Label | Karakter | Kata kunci → aksi |
-|---|---|---|---|---|---|---|
-| Hook | visual (`Judul3D`) | Siapa menendang perahu sebesar **gunung**? | Siluet gunung perahu terbalik (lapis belakang pucat, depan gelap), `Bulan3D` besar, plakat kapur "Legenda vs Sains · 01" | – | Siluet Sangkuriang kecil di punggung bukit | judul tumbuh dari kiri; "menendang" → siluet menendang |
-| Explain1 | visual | Syarat **mustahil** | Gubuk berjendela `Pijar`, pohon siluet bergeser (paralaks), sungai dan perahu kecil sebagai dua lembar di atas kepala Dayang Sumbi | – | Dayang Sumbi (mengayun centong di pintu), Sangkuriang kecil lalu dewasa. Warna tokoh krem-oranye hangat, berbeda dari rumah dan latar biru gelap supaya terbaca | "diusir" → Sangkuriang berjalan keluar; "bertahun-tahun" → `sumber` cahaya menyapu tiga kali; "jatuh cinta" → hati kertas kecil muncul di atas Sangkuriang dewasa yang menatap Dayang Sumbi; "mustahil" → judul dan dua lembar syarat muncul |
-| Explain2 | visual | – | Bendungan dan perahu hampir jadi; kain putih fajar palsu naik (`nyala`/`sumber` hangat ke timur); perahu berputar dan menutup horizon, lalu bentuknya menjadi gunung; strip "Tangkuban **Parahu**" | – | Sangkuriang (bekerja, lalu menendang) | "fajar palsu" → kain putih naik; "menendang" → perahu berputar 180°; "jadilah" → lapis gunung naik; "seri" → plakat seri dan tag kecil di sudut muncul |
-| Explain3 | visual (penampang) | Jawaban **geologi** | Penampang tanah: Gunung Sunda tumbuh, meletus (`Pijar` merah, abu), puncak bergeser turun menjadi kaldera, gunung kecil tumbuh dengan magma berdenyut | Gunung Sunda; kaldera; Tangkuban Parahu | – | "Tapi" → lampu padam lalu senja; "purba" → gunung tinggi tumbuh; "runtuh" → puncak turun; "tumbuh" → gunung kecil naik |
-| Kunci | Kunci (layar penuh) | Terakhir meletus **2019** | Gunung besar dengan uap putih (bukan lava), latar merah tua | – | – | "dua ribu sembilan belas" → angka; "uap" → uap putih mengepul |
-| Explain4 | visual | – | Sungai mengalir; endapan tumbuh dari kanan menutupnya; air biru naik mengisi cekungan; siluet bendungan Sangkuriang samar di lapis belakang sebagai rima | Citarum; Danau Bandung purba | – | "membendung" → endapan menutup sungai, bendungan legenda samar muncul; "menggenang" → air naik |
-| Payoff | visual (`Judul3D`) | – | Gunung perahu di tengah; dua strip kertas tumbuh bergantian dari kiri: "Legenda: **Sangkuriang**" lalu "Sains: **letusan**" | – | – | "legenda" → strip pertama; "sains" → strip kedua |
-| Cta | visual | Dongeng atau **ingatan**? | Sumber cahaya berayun pelan di belakang gunung; kartu penutup papan tulis "Legenda vs Sains · 02, segera" dan `@dipapantulis` | – | – | "dongeng" → judul tumbuh; "komentar" → kartu penutup |
+Warna kapur: dunia legenda = **emas** (`KAPUR.gold`); dunia sains = **putih dan biru muda** (`KAPUR.chalk`, `biruTerang`). Pergantian dunia lewat warna kapur dan satu hapusan singkat pada kata "Tapi" (bukan transisi penghapus papan; itu sudah dibuang). Papan: varian hijau. Pola penjelas yang ada di kapur: `Sorot`, `SebabAkibat`, `Langkah`; selain itu `visual`.
 
-Kunci: kalimat "Letusan terakhirnya pada tahun dua ribu sembilan belas, berupa letusan uap." · judul: Terakhir meletus **2019** · gambar besar: gunung berasap uap putih · keterangan: letusan uap · warna latar: merah tua.
+| Scene | Pola | Judul (≤6 kata, satu kata disorot) | Objek utama | Label | Kata kunci → aksi |
+|---|---|---|---|---|---|
+| Hook | visual | Apa benar **Sangkuriang**? | Gunung kapur berbentuk perahu terbalik, besar di tengah | – | "gunung" → gunung digambar; "benar" → tanda tanya |
+| Explain1 | Langkah (3 langkah) | Legenda: perahu jadi **gunung** | Figur garis Sangkuriang menendang; perahu kayu; perahu terbalik berubah menjadi gunung | marah; tendang; Tangkuban Parahu | "marah" → langkah 1; "menendang" → kaki, perahu terbang; "terbalik" → perahu berputar; "Tangkuban Parahu" → label |
+| Explain2 | SebabAkibat | Jawaban **geologi** | Penampang: Gunung Sunda tinggi, meletus, runtuh jadi kaldera, gunung kecil tumbuh | Gunung Sunda; kaldera; Tangkuban Parahu | "Tapi" → hapus dan ganti warna biru muda; "runtuh" → puncak turun; "tumbuh" → gunung kecil naik |
+| Kunci | Kunci (layar penuh) | Terakhir meletus **2019** | Gunung dengan uap putih (bukan lava) | letusan uap | "2019" → angka; "uap" → uap mengepul |
+| Explain3 | Sorot | Danau **purba** | Sungai dipotong endapan, air naik mengisi cekungan | Citarum; Danau Bandung purba | "membendung" → endapan menutup sungai; "menggenang" → air naik |
+| Payoff | Langkah (2 langkah) | Legenda atau **sains**? | Gunung di tengah; dua baris kapur bergantian | Legenda: Sangkuriang; Sains: letusan | "legenda" → baris emas; "sains" → baris biru muda |
+| Cta | visual | Dongeng atau **ingatan**? | Gunung kecil, kartu penutup papan tulis | tulis di komentar | "dongeng" → judul; "komentar" → kartu "Legenda vs Sains · 02, segera" dan `@dipapantulis` |
 
-## Objek yang dibutuhkan (semua `antre`)
-Gubuk dan pohon siluet; rig siluet Sangkuriang dan Dayang Sumbi (dari `Pekerja` di `src/videos/RelKeretaDipasang/assets/kit.tsx`); kapal kayu berlambung trapesium bersudut (tanpa lengkung), tiang dan layar segitiga kecil; saat terbalik, trapesiumnya dipakai sebagai siluet gunung; bendungan dan sungai; kain fajar; penampang Gunung Sunda dan kaldera; abu dan uap (`hidup`); air danau; plakat papan tulis (overlay 2D, belum diuji).
-Catatan teknis: `Lembar` belum punya rotasi (perahu berputar lewat `hidup` atau tambah prop `rot`); teks di gambar hanya `Judul3D` atau teks kapur.
+Kunci: kalimat "Letusan terakhirnya pada tahun dua ribu sembilan belas, berupa letusan uap." · judul: Terakhir meletus **2019** · gambar besar: gunung beruap · keterangan: letusan uap.
+
+## Objek yang dibutuhkan (semua `antre`, di `src/dark-chalk/objek/`)
+`GunungPerahu` (gunung bersiluet perahu terbalik); `PerahuKayu` (lambung trapesium, tiang kecil); `Sangkuriang` (figur garis kapur, pose menendang); `PenampangGunung` (Gunung Sunda, kaldera, gunung tumbuh; bisa memakai ulang gaya `PenampangTanah` dari `objek/Gempa.tsx`); `Uap`; `SungaiEndapan` + `DanauPurba`. Objek lama (`Asap`/`Debu` di `Purba.tsx`) dicek dulu untuk dipakai ulang.
+Catatan teknis: views paper-cut-3d lama di `views/` perlu diganti; scaffold ulang tema lewat `--tema dark-chalk` atau tulis view kapur sendiri (jangan menyalin dengan tangan dari video lain).
 
 ## Fakta dan sumber (dicek 24–28 Nov 2026)
 | Klaim di narasi | Hasil cek | Sumber |

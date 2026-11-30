@@ -1,18 +1,23 @@
 import type React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
-import { Vinyet } from "../../../paper-cut/three/pola";
+import { Kanvas } from "../../../dark-chalk/Kanvas";
+import { Label } from "../../../dark-chalk/Label";
+import { GunungPerahu } from "../../../dark-chalk/objek/Tangkuban";
+import { KAPUR } from "../../../dark-chalk/palette";
+import { Judul } from "../../../dark-chalk/pola";
 import type { SceneProps } from "../../_shared/types";
-import { BukitSains, ease } from "../assets/kit";
 
-// Cta (dunia sains, acuan: storyboard panel 07): hanya bukit perahu terbalik dengan sumber cahaya yang berayun pelan di belakangnya.
-// Judul, plakat seri, dan teks "segera" dihapus atas permintaan Ganjar; pertanyaan Cta dibawakan caption dan narator.
-export const Cta: React.FC<SceneProps> = ({ frames }) => {
-  const frame = useCurrentFrame();
+// Cta: gunung perahu di tengah; ajakan "tulis di komentar" saat "komentar"; kartu penutup seri dan akun.
+export const Cta: React.FC<SceneProps> = ({ at }) => {
+  const komentar = at("komentar");
   return (
-    <AbsoluteFill>
-      <Kotak3D tangga="sains" nyala={ease(frame, 0, 20)} dolly={(frame / frames) * 0.35} sumber={[0.1 * Math.sin(frame / 25), -0.04]} bloom={0.2}><BukitSains /></Kotak3D>
-      <Vinyet />
-    </AbsoluteFill>
+    <>
+      <Judul teks="Dongeng atau ingatan?" sorot="ingatan" />
+      <Kanvas>
+        <GunungPerahu cx={540} cy={820} size={640} mulai={4} warna={KAPUR.gold} />
+      </Kanvas>
+      <Label teks="tulis di komentar" x={540} y={1130} at={komentar} size={60} warna={KAPUR.gold} lebar={760} />
+      <Label teks="Legenda vs Sains · 02" x={540} y={1280} at={komentar + 10} size={50} lebar={760} />
+      <Label teks="@dipapantulis" x={540} y={1360} at={komentar + 16} size={50} warna={KAPUR.gold} lebar={600} />
+    </>
   );
 };

@@ -1,17 +1,21 @@
 import type React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
-import { Vinyet } from "../../../paper-cut/three/pola";
+import { GunungApi } from "../../../dark-chalk/objek/Krakatau";
+import { Sangkuriang } from "../../../dark-chalk/objek/Tangkuban";
+import { Langkah } from "../../../dark-chalk/pola";
 import type { SceneProps } from "../../_shared/types";
-import { BukitSains, ease } from "../assets/kit";
 
-// Payoff (dunia sains, acuan: storyboard panel 06): bukit perahu terbalik di tengah; dua baris kapur tumbuh bergantian: "Legenda: Sangkuriang" ("legenda"), "Sains: letusan" ("sains").
-export const Payoff: React.FC<SceneProps> = ({ frames }) => {
-  const frame = useCurrentFrame();
+// Payoff: dua jawaban berdampingan: legenda (figur Sangkuriang, kapur emas) dan sains (gunung berasap, kapur putih).
+export const Payoff: React.FC<SceneProps> = ({ at }) => {
+  const legenda = at("legenda");
+  const sains = at("sains");
   return (
-    <AbsoluteFill>
-      <Kotak3D tangga="sains" nyala={ease(frame, 0, 20)} dolly={(frame / frames) * 0.35} sumber={[0, -0.04]} bloom={0.2}><BukitSains /></Kotak3D>
-      <Vinyet />
-    </AbsoluteFill>
+    <Langkah
+      judul="Legenda atau sains?"
+      sorotJudul="sains"
+      butir={[
+        { teks: "Legenda: Sangkuriang", at: legenda, gambar: ({ x, y }) => <Sangkuriang cx={x} cy={y + 75} tinggi={150} mulai={legenda + 8} /> },
+        { teks: "Sains: letusan", at: sains, gambar: ({ x, y }) => <GunungApi cx={x} cy={y + 10} size={200} mulai={sains + 8} asap={sains + 20} /> },
+      ]}
+    />
   );
 };

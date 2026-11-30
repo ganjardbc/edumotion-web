@@ -1,71 +1,58 @@
 import type React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Kotak3D } from "../../../paper-cut/three/Kotak3D";
-import { Anotasi, Vinyet } from "../../../paper-cut/three/pola";
+import { useCurrentFrame } from "remotion";
+import { Garis } from "../../../dark-chalk/Garis";
+import { Kanvas } from "../../../dark-chalk/Kanvas";
+import { Label } from "../../../dark-chalk/Label";
+import { patah } from "../../../dark-chalk/gerak";
+import { KAPUR } from "../../../dark-chalk/palette";
+import { Judul } from "../../../dark-chalk/pola";
 import type { SceneProps } from "../../_shared/types";
-import { awan, ease, Langit, lerp, LapisPx, TANGGA, WARNA } from "../assets/kit";
 
-// Explain3 (dunia sains, acuan: storyboard panel 04): lampu padam sebentar pada "Tapi"; Gunung Sunda tumbuh tinggi ("purba"), puncaknya runtuh jadi
-// kaldera ("runtuh") dengan kerangka putus-putus puncak lama, awan abu berpijar merah ("letusan"), gunung kecil berpijar tumbuh di dasarnya ("tumbuh").
-const T = TANGGA.sains;
-const LANTAI = 1298;
+const naik = (v: number, dari: number, lama: number): number => Math.min(1, Math.max(0, (v - dari) / lama));
+// Tampak samping sepanjang sungai, berpusat di x=540 (isi membentang x 150–930): lereng turun ke kanan, lalu dataran.
+const LERENG = (x: number): number => 840 + (x - 150) * (220 / 600);
+const ALIRAN = "M150 840 L750 1060 L930 1060";
+const TANAH = "M150 840 L750 1060 L930 1060 L930 1130 L150 1130 Z";
+const TUMPUKAN = "M750 1060 L790 940 L850 900 L910 980 L930 1060 Z";
+// Titik jatuh tiap batu (y) = permukaan tumpukan di x-nya, supaya batu berhenti di atas tumpukan, bukan menembusnya.
+const BATU_AKHIR = [930, 905, 885, 915, 965];
+const BATU = "M-14 0 L-4 -14 L12 -8 L14 8 L-6 14 Z";
 
-export const Explain3: React.FC<SceneProps> = ({ frames, at }) => {
+// Explain3 (gerak patah-patah, tampak samping): sungai mengalir menuruni lereng (garis putus bergeser); batu-batu letusan jatuh dan
+// menumpuk menutup sungai saat "membendung"; air naik di belakang tumpukan dan menggenang membentuk danau saat "menggenang".
+export const Explain3: React.FC<SceneProps> = ({ at }) => {
   const frame = useCurrentFrame();
-  const nyala = ease(frame, 12, 26);
-  const tinggi = ease(frame, at("purba"), 40);
-  const runtuh = ease(frame, at("runtuh"), 34);
-  const abu = ease(frame, at("letusan"), 40);
-  const baru = ease(frame, at("Tangkuban"), 40); // gunung kecil mulai tumbuh saat namanya disebut (kata "tumbuh" terlalu dekat akhir scene)
-  const apex = lerp(1300, 790, tinggi);
-  const sisi = lerp(1250, 1008, tinggi);
-  const aSunda = at("Sunda"), aKaldera = at("kaldera"), aTP = at("Tangkuban");
-  const denyut = 0.7 + 0.3 * Math.sin(frame / 4);
+  const f = patah(frame);
+  const letusan = at("letusan");
+  const bendung = at("membendung");
+  const genang = at("menggenang");
+  const d = naik(f, letusan + 10, bendung + 20 - (letusan + 10));
+  const p = naik(f, genang, 45);
+  // Permukaan air berhenti di bawah puncak tumpukan (y 900) dan menempel ke sisi kiri tumpukan (tidak masuk ke bawahnya).
+  const yAir = 1050 - 110 * p;
+  const xAir = 150 + (yAir - 840) / (220 / 600);
+  const xSisi = 750 + ((1060 - yAir) / 120) * 40;
+  const air = `M${xAir} ${yAir} L${xSisi} ${yAir} L750 1060 Z`;
   return (
-    <AbsoluteFill>
-      <Kotak3D tangga="sains" nyala={nyala} dolly={(frame / frames) * 0.35} sumber={[0, -0.1]} bloom={0.2}>
-        <Langit T={T} sy={1300} alphaSinar={0.07} />
-        <LapisPx z={-0.115} trans={0.8} tajam kotak={[-100, 700, 1200, 1150]} gambar={(c) => { awan(c, 760, 1010, 170, WARNA.awanSains, 0.4); }} />
-        <LapisPx z={-0.09} trans={0.08} hidup gambar={(c) => {
-          const lx = lerp(540, 430, runtuh), rx = lerp(540, 650, runtuh), cy = lerp(apex, LANTAI, runtuh), kanan = lerp(1250, 994, tinggi);
-          const g = c.createLinearGradient(0, 1000, 0, 1520); g.addColorStop(0, T.bukit); g.addColorStop(1, T.bukitGelap);
-          c.fillStyle = g; c.lineJoin = "round"; c.beginPath(); c.moveTo(-300, 1520); c.lineTo(-300, 1520); c.lineTo(245, sisi); c.lineTo(lx, cy); c.lineTo(rx, cy); c.lineTo(865, kanan); c.lineTo(1380, 1520); c.closePath(); c.fill();
-          c.strokeStyle = T.jauh; c.lineWidth = 5; c.globalAlpha = 0.55; c.beginPath(); c.moveTo(-60, 1330 + (sisi - 1008) * 0.2); c.lineTo(245, sisi); c.lineTo(lx, cy); c.lineTo(rx, cy); c.lineTo(865, kanan); c.lineTo(1140, 1330 + (kanan - 994) * 0.2); c.stroke();
-          c.globalAlpha = 0.3; c.lineWidth = 6; c.lineCap = "round";
-          c.beginPath(); c.moveTo(150, 1450); c.lineTo(250, sisi + 90); c.moveTo(930, 1450); c.lineTo(860, kanan + 90); c.moveTo(300, 1470); c.quadraticCurveTo(540, 1360, 780, 1470); c.stroke();
-        }} />
-        {abu > 0 ? (
-          <LapisPx z={-0.095} trans={0.12} hidup tajam kotak={[260, 480, 900, 1060]} gambar={(c) => {
-            for (const [dx, dy, r] of [[-60, 10, 105], [55, -40, 98], [95, 60, 95], [-15, 85, 90], [10, -95, 84]] as const) {
-              const x = 570 + dx, y = 758 + dy - 40 * (1 - abu), rr = r * (0.6 + 0.4 * abu);
-              const g = c.createRadialGradient(x - rr * 0.25, y - rr * 0.3, rr * 0.1, x, y, rr); g.addColorStop(0, "rgba(120,60,95,1)"); g.addColorStop(1, WARNA.awanGelap);
-              c.globalAlpha = 0.95 * abu; c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.fill();
-            }
-            c.globalAlpha = abu * denyut;
-            for (const [x, y] of [[578, 767], [481, 846], [673, 852], [610, 700]] as const) { const g = c.createRadialGradient(x, y, 0, x, y, 34); g.addColorStop(0, WARNA.pijar); g.addColorStop(1, "rgba(255,106,58,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, 34, 0, 6.283); c.fill(); }
-          }} />
-        ) : null}
-        {baru > 0 ? (
-          <LapisPx z={-0.085} trans={0.1} hidup kotak={[330, 1000, 750, 1330]} gambar={(c) => {
-            c.fillStyle = T.depan; c.beginPath(); c.moveTo(540 - 150 * baru, LANTAI + 6); c.lineTo(540, LANTAI - 190 * baru); c.lineTo(540 + 150 * baru, LANTAI + 6); c.closePath(); c.fill();
-            const g = c.createRadialGradient(540, LANTAI - 190 * baru + 6, 0, 540, LANTAI - 190 * baru + 6, 46); g.addColorStop(0, WARNA.pijar); g.addColorStop(1, "rgba(255,106,58,0)");
-            c.globalAlpha = baru * denyut; c.fillStyle = g; c.beginPath(); c.arc(540, LANTAI - 190 * baru + 6, 46, 0, 6.283); c.fill();
-          }} />
-        ) : null}
-        {tinggi > 0 ? (
-          <LapisPx z={-0.08} trans={0.5} hidup kotak={[100, 700, 980, 1300]} gambar={(c) => {
-            c.strokeStyle = WARNA.matahari; c.globalAlpha = 0.85 * ease(frame, at("runtuh"), 12); c.lineWidth = 6; c.lineCap = "round"; c.setLineDash([2, 26]);
-            c.beginPath(); c.moveTo(245, 1008); c.lineTo(540, 790); c.lineTo(865, 994); c.stroke();
-          }} />
-        ) : null}
-        <LapisPx z={-0.04} trans={0.06} gambar={(c) => { c.fillStyle = T.depan; c.beginPath(); c.moveTo(-300, 1495); c.quadraticCurveTo(300, 1515, 540, 1495); c.quadraticCurveTo(900, 1475, 1400, 1505); c.lineTo(1400, 2300); c.lineTo(-300, 2300); c.fill(); }} />
-      </Kotak3D>
-      <Vinyet />
-      <Anotasi item={[
-        { teks: "Gunung Sunda", x: 882, y: 625, muncul: ease(frame, aSunda, 12), garis: [830, 660, 700, 725] },
-        { teks: "kaldera", x: 835, y: 1162, muncul: ease(frame, aKaldera, 12), garis: [770, 1190, 650, 1266] },
-        { teks: "Tangkuban Parahu", x: 540, y: 1060, muncul: ease(frame, aTP, 12) },
-      ]} />
-    </AbsoluteFill>
+    <>
+      <Judul teks="Danau purba" sorot="purba" />
+      <Kanvas>
+        <Garis kasar={1} d={TANAH} mulai={4} lama={28} warna={KAPUR.coklat} tebal={8} isi="rgba(185, 138, 90, 0.16)" />
+        {frame > 20 && d < 1 ? <path d={ALIRAN} stroke={KAPUR.es} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="30 36" strokeDashoffset={-f * 3.5} fill="none" /> : null}
+        {p > 0 ? <path d={air} fill={KAPUR.airIsi} stroke={KAPUR.es} strokeWidth={8} strokeLinejoin="round" /> : null}
+        {p >= 1 ? <path d={`M${xAir + 170} ${yAir + 28} q18 -12 36 0 t36 0 M${xAir + 250} ${yAir + 62} q18 -12 36 0 t36 0`} stroke={KAPUR.es} strokeWidth={6} strokeLinecap="round" fill="none" /> : null}
+        {[0, 1, 2, 3, 4].map((i) => {
+          const t = naik(f, letusan + i * 5, 14);
+          if (t <= 0 || t >= 1) return null;
+          return <path key={i} d={BATU} transform={`translate(${790 + i * 30} ${720 + t * (BATU_AKHIR[i] - 720)}) rotate(${t * 200 + i * 40})`} fill="rgba(185, 138, 90, 0.5)" stroke={KAPUR.coklat} strokeWidth={7} strokeLinejoin="round" />;
+        })}
+        <g transform={`translate(0 1060) scale(1 ${d}) translate(0 -1060)`}>
+          <path d={TUMPUKAN} stroke={KAPUR.coklat} strokeWidth={8} strokeLinejoin="round" fill="rgba(185, 138, 90, 0.5)" vectorEffect="non-scaling-stroke" />
+        </g>
+      </Kanvas>
+      <Label teks="Citarum" x={300} y={LERENG(300) - 110} at={20} size={52} lebar={300} warna={KAPUR.es} />
+      <Label teks="batu letusan" x={800} y={672} at={letusan} size={50} lebar={300} warna={KAPUR.coklat} />
+      <Label teks="Danau Bandung purba" x={540} y={1260} at={genang + 24} size={58} lebar={760} warna={KAPUR.gold} />
+    </>
   );
 };

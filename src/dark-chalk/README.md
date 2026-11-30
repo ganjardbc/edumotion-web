@@ -4,6 +4,8 @@ Tema visual alternatif (prototipe, diputuskan Ganjar 12 Nov 2026 untuk dicoba): 
 Acuan: sheet "Billy's Curious Quest" dan gaya tokoh vektor datar tanpa wajah.
 
 ## Isi
+- **Gerak patah-patah (30 Nov 2026):** `gerak.ts` (`patah`, `usePatah`) dan `objek/Tokoh.tsx` (rig `SangkuriangGerak` dengan `Pose`, `poseJalan`/`poseMarah`/`poseTendang`, `PerahuGerak`, `DebuTanah`). Gerak tokoh dan benda dihitung per 3 frame; path mentah, bukan `Garis`, karena bentuknya berubah tiap frame.
+- **Tanpa bingkai kayu (30 Nov 2026):** cangkang `ShortEdu` memasang `<PapanBackdrop varian="hijau" bingkai={false} />`, jadi papan hijau penuh sampai tepi layar. `BingkaiKayu` dan `assets/bingkai.png` tetap ada; pulihkan dengan `bingkai` (default `true`) di `PapanBackdrop`.
 - `palette.ts`: `KAPUR` (navy, teal, chalk, gold, orange, abu, biru, biruTerang). Belum masuk `TOPIC_COLORS`.
 - `PapanBackdrop.tsx`: latar papan tulis bertekstur, `varian` navy (bawaan) atau hijau. Menampilkan PNG di `assets/`.
 - `BingkaiKayu.tsx`: sumber bingkai kayu (empat potong bersambung miring, urat, simpul, kilap, bayangan ke papan), dirender sekali ke `assets/bingkai.png` (latar transparan): `npx remotion still src/index.ts DarkChalk-Bingkai src/dark-chalk/assets/bingkai.png`. `PapanBackdrop` memasangnya (matikan dengan `bingkai={false}`). Tebal 40 px di keempat sisi.
