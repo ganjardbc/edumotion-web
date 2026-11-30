@@ -1,7 +1,7 @@
 # Apa yang ada di bawah Lembang?
 
 Topik: planet · Suara: narator (Aldo) · Tokoh di layar: tidak ada (semua visual gambar kapur beranimasi)
-Tema visual: **Dark Chalk Storytelling**. Status naskah: direvisi 30 Nov 2026 mengikuti aturan terbaru (Hook 5W1H, kerangka cerita, alasan follow, beat); VO Hook, Explain1, Explain2, dan Explain3 dibuat ulang atas persetujuan Ganjar (30 Nov 2026). Fakta dicek 24 Nov 2026.
+Tema visual: **Dark Chalk Storytelling**. Status naskah: **disetujui Ganjar 30 Nov 2026** (direvisi 30 Nov 2026 mengikuti aturan terbaru (Hook 5W1H, kerangka cerita, alasan follow, beat); VO Hook, Explain1, Explain2, dan Explain3 dibuat ulang atas persetujuan Ganjar (30 Nov 2026)). Fakta dicek 24 Nov 2026.
 
 Jawaban satu kalimat (calon Payoff): Ya, Sesar Lembang ada, aktif, dan layak diwaspadai, tetapi kapan gempanya terjadi belum bisa diprediksi.
 

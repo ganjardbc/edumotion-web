@@ -10,9 +10,9 @@ Apa yang ada di bawah Lembang?
 - Struktur folder: lihat "Struktur video" di CLAUDE.md di root proyek
 
 ## Status
-- [ ] Naskah revisi 30 Nov 2026 disetujui Ganjar (Hook, Explain1, Explain2 berubah; VO sudah dibuat ulang)
+- [x] Naskah revisi 30 Nov 2026 disetujui Ganjar (Hook, Explain1, Explain2 berubah; VO sudah dibuat ulang)
 - [ ] Objek (`props`) yang dibutuhkan sudah ada atau dicatat `antre` di design-system/edumotion-design-system/props/registry.md
-- [x] Scene visual ditulis ulang dengan beat dan gerak patah-patah (30 Nov 2026); storyboard menunggu persetujuan Ganjar
+- [x] Scene visual ditulis ulang dengan beat dan gerak patah-patah (30 Nov 2026); storyboard disetujui Ganjar (30 Nov 2026)
 - [x] Voice over (Aldo) dibuat; Hook, Explain1, Explain2, Explain3 dibuat ulang 30 Nov 2026 (4 baris)
 - [ ] Ditinjau di Remotion Studio dengan panduan safe zone
 - [ ] Render akhir
