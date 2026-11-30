@@ -1,5 +1,7 @@
 import type React from "react";
+import { interpolate, useCurrentFrame } from "remotion";
 import { Garis } from "../Garis";
+import { patah } from "../gerak";
 import { KAPUR } from "../palette";
 
 // Objek kapur video seri Lembang (KenapaLembangDingin, TeropongBintangLembang, TangkubanParahuPerahu, SesarLembang).
@@ -7,6 +9,7 @@ import { KAPUR } from "../palette";
 // lewat transform supaya goresan kasar stabil. Status props: draf (menunggu tinjauan Ganjar).
 
 const ISI = "rgba(242, 240, 232, 0.14)";
+const CLAMP_L = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const BELUM = 99999; // frame yang tidak pernah tercapai: aksi belum terjadi
 
 // Kubah observatorium: setengah lingkaran dengan celah teropong dan alas.
@@ -114,6 +117,106 @@ export const TasSiaga: React.FC<{ readonly cx: number; readonly cy: number; read
       <Garis kasar={0.7} d="M-110 -10 Q0 30 110 -10" mulai={mulai + 14} lama={14} tebal={t} warna={KAPUR.coklat} />
       <Garis kasar={0.7} d="M-40 -120 Q-40 -170 0 -170 Q40 -170 40 -120" mulai={mulai + 20} lama={12} tebal={t} warna={KAPUR.coklatTua} />
       <Garis kasar={0.6} d="M0 40 L0 100 M-30 70 L30 70" mulai={mulai + 28} lama={10} tebal={t * 1.3} warna={KAPUR.orange} />
+    </g>
+  );
+};
+
+// ---- Objek video SesarLembang (30 Nov 2026) ----
+
+// Penampang dua blok batu dengan lapisan tanah; retakan di tengah; setelah `geser` kedua blok bergeser berlawanan arah
+// (gerak patah-patah, ~10 gambar/dtk lewat `patah`). Lebar lokal ±200, permukaan y=0, dasar y=120.
+export const BlokSesar: React.FC<{ readonly cx: number; readonly cy: number; readonly size?: number; readonly mulai?: number; readonly retak?: number; readonly geser?: number }> = ({ cx, cy, size = 400, mulai = 0, retak = BELUM, geser = BELUM }) => {
+  const frame = useCurrentFrame();
+  const s = size / 400;
+  const t = 5 / s;
+  const p = interpolate(patah(frame), [geser, geser + 36], [0, 1], CLAMP_L);
+  const ISI_BLOK = "rgba(242, 240, 232, 0.14)";
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${s})`}>
+      <g transform={`translate(0 ${12 * p})`}>
+        <Garis d="M-200 0 L-6 0 L-6 120 L-200 120 Z" mulai={mulai} lama={16} tebal={t} kasar={0.8} isi={ISI_BLOK} />
+        <Garis d="M-200 42 L-6 42 M-200 82 L-6 82" mulai={mulai + 10} lama={14} tebal={t * 0.6} kasar={0.6} warna={KAPUR.coklat} />
+      </g>
+      <g transform={`translate(0 ${-26 * p})`}>
+        <Garis d="M6 0 L200 0 L200 120 L6 120 Z" mulai={mulai + 4} lama={16} tebal={t} kasar={0.8} isi={ISI_BLOK} />
+        <Garis d="M6 42 L200 42 M6 82 L200 82" mulai={mulai + 14} lama={14} tebal={t * 0.6} kasar={0.6} warna={KAPUR.coklat} />
+      </g>
+      <Garis d="M0 -4 L-9 28 L8 58 L-8 90 L0 124" mulai={retak} lama={14} tebal={t * 1.3} warna={KAPUR.orange} />
+    </g>
+  );
+};
+
+// Kalender kapur: bingkai, pita judul, dua cincin, dan kisi tanggal kosong. Lebar lokal ±150, tinggi ±150.
+export const KalenderKapur: React.FC<{ readonly cx: number; readonly cy: number; readonly size?: number; readonly mulai?: number }> = ({ cx, cy, size = 300, mulai = 0 }) => {
+  const s = size / 300;
+  const t = 6 / s;
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${s})`}>
+      <Garis kasar={0.8} d="M-150 -130 L150 -130 L150 150 L-150 150 Z" mulai={mulai} lama={20} tebal={t} isi="rgba(0, 0, 0, 0.12)" />
+      <Garis kasar={0.6} d="M-150 -70 L150 -70" mulai={mulai + 10} lama={10} tebal={t} warna={KAPUR.orange} />
+      <Garis kasar={0.5} d="M-80 -150 L-80 -110 M80 -150 L80 -110" mulai={mulai + 14} lama={8} tebal={t * 1.2} warna={KAPUR.coklat} />
+      <Garis kasar={0.5} d="M-50 -70 L-50 150 M50 -70 L50 150 M-150 0 L150 0 M-150 75 L150 75" mulai={mulai + 18} lama={14} tebal={t * 0.6} warna={KAPUR.abu} />
+    </g>
+  );
+};
+
+// Dua bidang tanah tampak dari atas, dipisah retakan sesar (garis oranye). Sebuah jalan lurus memotong keduanya; setelah `geser`
+// blok atas bergeser ke kanan dan blok bawah ke kiri (patah-patah), sehingga jalannya terputus dan bergeser. Panah emas menunjukkan arah.
+// Lebar lokal ±200, tinggi ±135.
+export const SesarAtas: React.FC<{ readonly cx: number; readonly cy: number; readonly size?: number; readonly mulai?: number; readonly geser?: number }> = ({ cx, cy, size = 400, mulai = 0, geser = BELUM }) => {
+  const frame = useCurrentFrame();
+  const s = size / 400;
+  const t = 5 / s;
+  const p = interpolate(patah(frame), [geser, geser + 36], [0, 1], CLAMP_L);
+  const dx = 30 * p;
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${s})`}>
+      <g transform={`translate(${dx} 0)`}>
+        <Garis d="M-200 -135 L200 -135 L200 -6 L-200 -6 Z" mulai={mulai} lama={16} tebal={t} kasar={0.8} isi="rgba(143, 203, 122, 0.16)" warna={KAPUR.daun} />
+        <Garis d="M-30 -135 L-30 -6 M30 -135 L30 -6" mulai={mulai + 10} lama={12} tebal={t * 0.9} kasar={0.5} warna={KAPUR.chalk} />
+        <Garis d="M0 -130 L0 -100 M0 -85 L0 -55 M0 -40 L0 -10" mulai={mulai + 14} lama={10} tebal={t * 0.7} warna={KAPUR.gold} />
+      </g>
+      <g transform={`translate(${-dx} 0)`}>
+        <Garis d="M-200 6 L200 6 L200 135 L-200 135 Z" mulai={mulai + 4} lama={16} tebal={t} kasar={0.8} isi="rgba(143, 203, 122, 0.16)" warna={KAPUR.daun} />
+        <Garis d="M-30 6 L-30 135 M30 6 L30 135" mulai={mulai + 12} lama={12} tebal={t * 0.9} kasar={0.5} warna={KAPUR.chalk} />
+        <Garis d="M0 10 L0 40 M0 55 L0 85 M0 100 L0 130" mulai={mulai + 16} lama={10} tebal={t * 0.7} warna={KAPUR.gold} />
+      </g>
+      <Garis d="M-200 0 L-120 -5 L-40 4 L40 -4 L120 4 L200 0" mulai={mulai + 8} lama={14} tebal={t * 1.3} warna={KAPUR.orange} />
+      <Garis kasar={0.6} d="M90 -70 L170 -70 M150 -88 L172 -70 L150 -52" mulai={geser} lama={10} tebal={t * 1.3} warna={KAPUR.gold} />
+      <Garis kasar={0.6} d="M-90 70 L-170 70 M-150 52 L-172 70 L-150 88" mulai={geser} lama={10} tebal={t * 1.3} warna={KAPUR.gold} />
+    </g>
+  );
+};
+
+// Peta 29 km (tampak dari atas) dalam bingkai satu panel besar (koordinat kanvas): garis sesar dari Padalarang (barat) ke timur,
+// kota Bandung di selatan, kompas utara, bingkai ukuran 29 km, dan garis jarak dari Bandung ke sesar. `ukur`, `barat`, `jarak`: frame aksi.
+export const PetaSesar: React.FC<{ readonly mulai?: number; readonly ukur?: number; readonly barat?: number; readonly jarak?: number }> = ({ mulai = 0, ukur = BELUM, barat = BELUM, jarak = BELUM }) => {
+  const frame = useCurrentFrame();
+  const ring = frame >= barat && frame < barat + 54 ? 16 + (patah(frame - barat) / 3) * 3 : 0;
+  return (
+    <g>
+      <Garis kasar={0.8} d="M140 560 L940 560 L940 1180 L140 1180 Z" mulai={mulai} lama={22} tebal={6} warna={KAPUR.abu} isi="rgba(0, 0, 0, 0.14)" />
+      <Garis kasar={0.8} d="M230 800 L400 772 L580 790 L760 748 L900 722" mulai={Math.max(mulai + 12, ukur - 20)} lama={36} tebal={12} warna={KAPUR.orange} />
+      <circle cx={230} cy={800} r={13} fill={KAPUR.gold} />
+      {ring > 0 ? <circle cx={230} cy={800} r={ring} fill="none" stroke={KAPUR.gold} strokeWidth={5} opacity={1 - (ring - 16) / 60} /> : null}
+      <Garis kasar={0.6} d="M230 652 L230 688 M900 652 L900 688 M230 670 L900 670" mulai={ukur} lama={22} tebal={7} warna={KAPUR.gold} />
+      <Garis kasar={0.7} d="M440 1010 L440 960 L500 960 L500 1010 Z M510 1010 L510 975 L560 975 L560 1010 Z M385 1010 L385 985 L430 985 L430 1010 Z" mulai={mulai + 18} lama={18} tebal={6} warna={KAPUR.chalk} isi="rgba(242, 240, 232, 0.2)" />
+      <Garis kasar={0.6} d="M470 950 L470 790" mulai={jarak} lama={16} tebal={7} warna={KAPUR.gold} />
+      <Garis kasar={0.6} d="M880 1130 L880 1055 M858 1078 L880 1052 L902 1078" mulai={mulai + 24} lama={12} tebal={7} warna={KAPUR.chalk} />
+    </g>
+  );
+};
+
+// Tanda satu gempa di garis waktu: retakan zig-zag dengan dua busur getaran di kiri-kanan; bergetar patah-patah mulai `getar`. Tinggi lokal ±60.
+export const TandaGempa: React.FC<{ readonly cx: number; readonly cy: number; readonly size?: number; readonly mulai?: number; readonly warna?: string; readonly getar?: number }> = ({ cx, cy, size = 120, mulai = 0, warna = KAPUR.chalk, getar = BELUM }) => {
+  const frame = useCurrentFrame();
+  const s = size / 120;
+  const t = 7 / s;
+  const g = frame >= getar && frame < getar + 24 ? ((patah(frame - getar) / 3) % 2 === 0 ? 6 : -6) : 0;
+  return (
+    <g transform={`translate(${cx + g} ${cy}) scale(${s})`}>
+      <Garis d="M-6 -60 L10 -30 L-10 0 L10 30 L-4 60" mulai={mulai} lama={12} tebal={t * 1.2} warna={warna} />
+      <Garis kasar={0.5} d="M-34 -22 Q-44 0 -34 22 M-52 -34 Q-68 0 -52 34 M30 -22 Q40 0 30 22 M48 -34 Q64 0 48 34" mulai={mulai + 6} lama={10} tebal={t * 0.8} warna={warna} />
     </g>
   );
 };
