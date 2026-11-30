@@ -47,10 +47,11 @@ Kunci: kalimat "Letusan terakhirnya pada tahun dua ribu sembilan belas, berupa l
 `GunungPerahu` (gunung bersiluet perahu terbalik); `PerahuKayu` (lambung trapesium, tiang kecil); `Sangkuriang` (figur garis kapur, pose menendang); `PenampangGunung` (Gunung Sunda, kaldera, gunung tumbuh; bisa memakai ulang gaya `PenampangTanah` dari `objek/Gempa.tsx`); `Uap`; `SungaiEndapan` + `DanauPurba`. Objek lama (`Asap`/`Debu` di `Purba.tsx`) dicek dulu untuk dipakai ulang.
 Catatan teknis: views paper-cut-3d lama di `views/` perlu diganti; scaffold ulang tema lewat `--tema dark-chalk` atau tulis view kapur sendiri (jangan menyalin dengan tangan dari video lain).
 
-## Fakta dan sumber (dicek 24–28 Nov 2026)
+## Fakta dan sumber (dicek 24–30 Nov 2026)
 | Klaim di narasi | Hasil cek | Sumber |
 |---|---|---|
-| Alur legenda: Sangkuriang diusir ibunya, pulang tanpa mengenali Dayang Sumbi, syarat bendung sungai dan perahu dalam semalam, fajar palsu, perahu ditendang jadi gunung | Alur umum; versinya banyak (rujukan tertulis tertua: Bujangga Manik, abad ke-15/16), jadi narasi memakai "konon". Inti alur "jatuh cinta pada ibunya tanpa mengenalinya" dimasukkan singkat atas permintaan Ganjar (28 Nov 2026), tanpa gambaran eksplisit; tokoh Tumang dan detail gelap lain tidak dimasukkan. | [Wikipedia: Sangkuriang](https://id.wikipedia.org/wiki/Sangkuriang), [Suara.com](https://www.suara.com/lifestyle/2020/12/19/142839/gunung-tangkuban-perahu-legenda-sangkuriang-dan-wisatanya) |
+| Kata legenda, Sangkuriang marah dan menendang perahunya; perahu itu terbalik dan menjadi gunung | Inti alur legenda sesuai sumber (versinya banyak; rujukan tertulis tertua: Bujangga Manik, abad ke-15/16), jadi narasi memakai "Kata legenda". Latar cerita (diusir ibunya, jatuh cinta tanpa mengenali, syarat mustahil, fajar palsu) sengaja tidak dimasukkan agar legenda ringkas (±9 dtk). | [Wikipedia: Sangkuriang](https://en.wikipedia.org/wiki/Sangkuriang), [detikJabar](https://www.detik.com/jabar/budaya/d-7347460/legenda-sangkuriang-cara-leluhur-rekam-letusan-gunung-sunda) |
+| "Tangkuban Parahu" berarti perahu terbalik | Sesuai: "tangkuban" = terbalik, "parahu" = perahu. | [GNFI](https://www.goodnewsfromindonesia.id/indonesiana/legenda/cerita-rakyat-sangkuriang) |
 | Dulu ada Gunung Sunda purba yang runtuh akibat letusan dahsyat; Tangkuban Parahu tumbuh dari kaldera itu dan masih aktif | Sesuai. Umur letusan **bercabang** antar sumber (±105.000, ±55.000–50.000, ±11.000 tahun lalu), jadi tidak disebut. | [Wikipedia: Mount Sunda](https://en.wikipedia.org/wiki/Mount_Sunda), [Wikipedia: Tangkuban Perahu](https://en.wikipedia.org/wiki/Tangkuban_Perahu), [ResearchGate](https://www.researchgate.net/publication/292106109_Geomorphologic_development_of_the_Sunda_volcanic_complex_west_Java_Indonesia) |
 | Letusan terakhir 2019, berupa letusan uap | Sesuai: 26 Juli 2019, letusan freatik (uap), VEI 1 menurut Smithsonian GVP. | [Smithsonian GVP](https://volcano.si.edu/volcano.cfm?vn=263090) |
 | Endapan letusan Gunung Sunda **diduga** membendung Citarum dan membentuk Danau Bandung purba | Hanya dugaan (T. Bachtiar; van Bemmelen mengusulkan penyebab lain). Kata "diduga" wajib dipertahankan; umur danau tidak disebut. | [Wikipedia: Lake Bandung](https://en.wikipedia.org/wiki/Lake_Bandung), [detikJabar](https://www.detik.com/jabar/budaya/d-6243519/riwayat-gunung-sunda-purba-letusannya-lahirkan-cekungan-bandung) |
@@ -64,19 +65,19 @@ Untuk Instagram, TikTok, dan YouTube Shorts (bukan caption di layar). Handle aku
 
 **Caption (Instagram dan TikTok)**
 ```
-Siapa yang menendang perahu sebesar gunung? 🌋
+Apa benar Sangkuriang membuat gunung ini? 🌋
 
-Konon, Sangkuriang menendang perahunya hingga terbalik dan menjadi Gunung Tangkuban Parahu. Menurut geologi, gunung ini tumbuh di kaldera Gunung Sunda purba yang runtuh akibat letusan dahsyat. Letusan terakhirnya terjadi pada 2019, berupa letusan uap. Endapan letusan Gunung Sunda juga diduga membendung Sungai Citarum hingga terbentuk Danau Bandung purba.
+Kata legenda, Sangkuriang marah dan menendang perahunya hingga terbalik, lalu menjadi Gunung Tangkuban Parahu. Menurut geologi, gunung ini tumbuh di kaldera Gunung Sunda purba yang runtuh akibat letusan dahsyat. Letusan terakhirnya terjadi pada 2019, berupa letusan uap. Endapan letusan Gunung Sunda juga diduga membendung Sungai Citarum hingga terbentuk Danau Bandung purba.
 
 Menurutmu, legenda itu dongeng, atau ingatan leluhur tentang alam? Tulis di komentar 👇
 
-Legenda vs Sains · 01. Follow @dipapantulis, 1 pertanyaan 1 animasi tiap hari ✏️
+Legenda vs Sains · 01. Follow @dipapantulis, cari tahu bareng ✏️
 ```
 
 **Tag**
 `#tangkubanparahu #sangkuriang #legenda #gunungapi #lembang #bandung #faktaunik #animasiedukasi #tahukahkamu #dipapantulis`
 
-**Judul YouTube Shorts:** Siapa yang Menendang Perahu Sebesar Gunung? #shorts
+**Judul YouTube Shorts:** Apa Benar Sangkuriang Membuat Gunung Ini? #shorts
 **Tag YouTube (kolom tag):** tangkuban parahu, legenda sangkuriang, gunung sunda purba, danau bandung purba, legenda vs sains, fakta unik, animasi edukasi
 
-Catatan: TikTok: aktifkan label konten AI (VO ElevenLabs). Sematkan satu komentar berisi pertanyaan Cta. Ilmu di caption hanya yang ada di tabel fakta; jawaban "dongeng atau ingatan" tidak dibocorkan. Referensi singkat (GVP) boleh ditambahkan di komentar tersemat.
+Catatan: TikTok: aktifkan label konten AI (VO ElevenLabs). Sematkan satu komentar berisi pertanyaan Cta. Ilmu di caption hanya yang ada di tabel fakta; jawaban "dongeng atau ingatan" tidak dibocorkan. Referensi singkat (GVP) boleh ditambahkan di komentar tersemat. Baris penutup caption sengaja tanpa jadwal ("tiap hari" vs "Selasa, Kamis & Sabtu" belum diseragamkan di bio dan caption video lain); isi setelah Ganjar memutuskan jadwal.
