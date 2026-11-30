@@ -16,8 +16,7 @@ export const Cta: React.FC<SceneProps> = ({ at }) => {
         <GunungPerahu cx={540} cy={820} size={640} mulai={4} warna={KAPUR.gold} />
       </Kanvas>
       <Label teks="tulis di komentar" x={540} y={1130} at={komentar} size={60} warna={KAPUR.gold} lebar={760} />
-      <Label teks="Legenda vs Sains · 02" x={540} y={1280} at={komentar + 10} size={50} lebar={760} />
-      <Label teks="@dipapantulis" x={540} y={1360} at={komentar + 16} size={50} warna={KAPUR.gold} lebar={600} />
+      <Label teks="@dipapantulis" x={540} y={1270} at={komentar + 10} size={50} warna={KAPUR.gold} lebar={600} />
     </>
   );
 };

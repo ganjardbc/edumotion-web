@@ -51,7 +51,7 @@ export const Explain3: React.FC<SceneProps> = ({ at }) => {
         </g>
       </Kanvas>
       <Label teks="Citarum" x={300} y={LERENG(300) - 110} at={20} size={52} lebar={300} warna={KAPUR.es} />
-      <Label teks="batu letusan" x={800} y={672} at={letusan} size={50} lebar={300} warna={KAPUR.coklat} />
+      <Label teks="batu letusan" x={800} y={822} at={letusan} size={50} lebar={300} warna={KAPUR.coklat} />
       <Label teks="Danau Bandung purba" x={540} y={1260} at={genang + 24} size={58} lebar={760} warna={KAPUR.gold} />
     </>
   );
