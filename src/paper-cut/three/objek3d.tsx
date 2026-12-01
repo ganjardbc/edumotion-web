@@ -34,7 +34,7 @@ type LembarProps = {
   readonly geser?: number;
   // Lukis ulang `gambar` tiap frame (bentuk yang berubah, mis. lengan pekerja). Tanpa ini dilukis sekali; geser murah.
   readonly hidup?: boolean;
-  // Langit/latar: tidak melempar dan tidak menerima bayangan.
+  // Tidak melempar dan tidak menerima bayangan. WAJIB dipasang di setiap Lembar asset baru (keputusan Ganjar, 29 Nov 2026); bawaan false hanya demi video lama.
   readonly tanpaBayangan?: boolean;
   // Tetap melempar bayangan tapi tidak menerimanya: untuk objek di depan (pekerja, kendaraan) supaya tidak berbulu oleh self-shadow.
   readonly tanpaTerima?: boolean;

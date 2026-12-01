@@ -19,6 +19,7 @@ export const KOTAK = {
   gelap: "#05070f",
   teks: "#fff1d6",
   aksen: "#e0463c",
+  air: "#3a9fd0",
   merahTua: "#4a1210", // latar scene Kunci bertema panas/letusan
 } as const;
 

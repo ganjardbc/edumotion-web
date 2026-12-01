@@ -6,7 +6,7 @@ import { KOTAK } from "./palette";
 export const KertasDefs: React.FC = () => (
   <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden>
     <defs>
-      {/* Bayangan lembut tiap lapis jatuh ke lapis di belakangnya: jangan dimatikan, ini yang membuatnya terasa kertas sungguhan. */}
+      {/* Bayangan jatuh antarlapis (hanya untuk video lama): asset baru memakai <Lapis bayang={false}> (keputusan Ganjar, 29 Nov 2026). */}
       <filter id="kertas-bayang" x="-10%" y="-10%" width="120%" height="120%">
         <feDropShadow dx={0} dy={14} stdDeviation={16} floodColor="#000" floodOpacity={0.85} />
       </filter>
@@ -32,6 +32,7 @@ export const kedip = (frame: number, fps: number): number => {
 
 // Satu lembar kertas potong. `isi(warna)` menggambar bentuk dengan warna yang diberikan; lembar menggambarnya tiga kali:
 // bayangan gelap di bawah (+5 px), tepi terang di atas (−4 px), lalu badan lembar. `geser` = pergeseran x untuk paralaks.
+// `bayang={false}` mematikan filter bayangan jatuh dan salinan gelap di bawah: WAJIB untuk asset baru (tanpa bayangan).
 export const Lapis: React.FC<{
   readonly warna: string;
   readonly isi: (warna: string) => React.ReactNode;
@@ -42,7 +43,7 @@ export const Lapis: React.FC<{
   readonly serat?: boolean;
 }> = ({ warna, isi, geser = 0, tepi = "rgba(255, 214, 150, 0.55)", bayang = true, serat = false }) => (
   <g transform={`translate(${geser} 0)`} filter={bayang ? "url(#kertas-bayang)" : undefined}>
-    <g transform="translate(0 5)">{isi("rgba(0, 0, 0, 0.55)")}</g>
+    {bayang && <g transform="translate(0 5)">{isi("rgba(0, 0, 0, 0.55)")}</g>}
     <g transform="translate(0 -4)">{isi(tepi)}</g>
     <g filter={serat ? "url(#kertas-serat)" : undefined}>{isi(warna)}</g>
   </g>
