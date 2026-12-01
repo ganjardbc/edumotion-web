@@ -57,6 +57,10 @@ Claude Code memilih dari daftar ini saat menyusun storyboard; objek yang dibutuh
 | PerahuLayar | sejarah | petualangan | prop | `bob` | draf |
 | Candi | sejarah | tenang | prop | tidak ada | draf |
 | Koin | sejarah | netral | prop | `flip` | draf |
+| BesiPadat | air | netral | kit video | `jatuh` | draf |
+| KapalBerlubang | air | netral | kit video | `turun`, `potongan lintang` | draf |
+| VolumeAir | air | netral | kit video | `muncul` | draf |
+| KebocoranLambung | air | tegang | kit video | `retak`, `air masuk` | draf |
 
 ## Kumpulan awal untuk topik tubuh (jantung), 12 objek
 `jantung-anatomi`, `bilik-atrium`, `pembuluh-arteri`, `pembuluh-vena`, `sel-darah-merah`, `paru-paru`, `denyut-ekg`, `stopwatch`, `otot`, `pompa-air`, `tetes-darah`, `tanda-tanya-besar`
@@ -67,3 +71,7 @@ Status:
 | JalurCahaya | cuaca | netral | prop | `progress` (sinar), param `waktu` siang/senja | draf |
 | LayarHp | teknologi | netral | prop | param `terang` 0..1 (layar makin bercahaya) | draf |
 | SinyalBar | teknologi | netral | prop | param `level` 0..4 (batang sinyal) | draf |
+| GelasAir | air | penasaran | kit video | `beku` (kristal es muncul) | draf |
+| RakFreezer | air | netral | kit video | tidak ada | draf |
+| KristalEs | air | netral | kit video | `tumbuh` | draf |
+| TermometerAir | air | netral | kit video | `level` (indikator suhu) | draf |
