@@ -7,3 +7,6 @@ dist
 out
 # Local secrets written by `elevenlabs onboard`
 /.env.local
+
+# Folder that need to delete
+_to_delete
