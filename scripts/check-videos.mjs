@@ -133,14 +133,14 @@ for (const v of videos) {
       if (judul && judul.split(/\s+/).length > 6) err(v, `views/${sc.id}.tsx: judul Kunci "${judul}" lebih dari 6 kata`);
     }
 
-    // Peringatan visual (lihat "Pola penjelas" di CLAUDE.md).
+    // Peringatan visual (lihat "Visual penjelas" di CLAUDE.md).
     const draf = new Set();
     for (const sc of scenes) {
       const f = join(dir, `views/${sc.id}.tsx`);
       if (!existsSync(f)) continue;
       const src = readFileSync(f, "utf8");
       const rel = `views/${sc.id}.tsx`;
-      if ((sc.segment === "explain" || sc.segment === "setup") && /<Pembawa\b/.test(src)) warnings.push(`src/videos/${v}: ${rel} memakai Pembawa di scene ${sc.segment}; pembawa hanya di Hook, Twist, Payoff, Cta (Setup/Explain memakai pola)`);
+      if ((sc.segment === "explain" || sc.segment === "setup") && /<Pembawa\b/.test(src)) warnings.push(`src/videos/${v}: ${rel} memakai Pembawa di scene ${sc.segment}; pembawa hanya di Hook, Payoff, Cta (Explain memakai pola)`);
       if (sc.segment === "explain" && !/explainers\/pola"|dark-chalk\/pola"|paper-cut\//.test(src)) warnings.push(`src/videos/${v}: ${rel} tidak memakai pola penjelas (explainers/pola)`);
       if (/fontSize\s*:/.test(src)) warnings.push(`src/videos/${v}: ${rel} menulis fontSize sendiri; pakai Judul atau pola (skala TEKS)`);
       const imp = src.match(/import \{([^}]+)\} from "\.\.\/\.\.\/\.\.\/props"/);
