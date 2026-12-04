@@ -8,7 +8,7 @@ Naskah adalah sumber kebenaran video. Kode (`scenes.ts`, `views/`) mengikuti nas
 Aturan konsep ada di `CLAUDE.md` bagian "Format video"; skill ini menjelaskan cara menulisnya.
 
 ## Urutan kerja
-0. **Tema dan karakter.** Bawaan video baru: `dark-chalk` (dikembalikan Ganjar 30 Nov 2026); paper-cut 3D, paper-cut, atau kertas berpetak hanya bila Ganjar menyebutnya. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
+0. **Tema dan karakter.** Tidak ada tema bawaan (sejak 4 Des 2026): Ganjar memilih per video antara Dark Chalk, kertas berpetak, atau paper-cut 3D. Bila belum disebut, tanyakan dulu; jangan berasumsi. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
 0b. **Kerangka cerita.** Pilih satu menurut jenis topik (tabel "Kerangka cerita" di bawah), sebutkan di `script.md`, dan usulkan ke Ganjar bersama naskah.
 1. **Satu pertanyaan sehari-hari.** Tulis dulu satu kalimat jawaban (calon Payoff). Bila jawabannya butuh lebih dari satu kalimat pendek, topiknya terlalu lebar; persempit.
 2. **Kumpulkan fakta dan sumber dulu**, baru menulis. Tiap klaim angka atau sebab-akibat harus punya sumber di bagian "Fakta dan sumber". Yang belum bersumber ditandai "belum terverifikasi", jangan disamarkan.
@@ -19,12 +19,13 @@ Aturan konsep ada di `CLAUDE.md` bagian "Format video"; skill ini menjelaskan ca
 ## Struktur (30–60 detik, sekitar 110–150 kata)
 | Scene | Isi | Panjang |
 |---|---|---|
-| Hook | Fakta mengejutkan + pertanyaan. Teks layar paling banyak 6 kata, muncul di 3 detik pertama. | 2–5 dtk |
-| Setup | Tebakan umum yang keliru: "Banyak orang mengira …". | 4–7 dtk |
-| Twist | Koreksi singkat: "Ternyata keliru." Boleh dua kalimat. | 2–5 dtk |
-| Explain1..n | Satu gagasan per scene, 2–4 scene. Urut dari sebab ke akibat. | 5–10 dtk tiap scene |
+| Hook | Satu pertanyaan 5W1H (kenapa, bagaimana, apa, siapa, kapan, di mana), paling banyak 6 kata, muncul di 3 detik pertama. Teks hook di layar = narasi = caption. | 2–5 dtk |
+| Explain1..n | Penjelasan yang langsung menjawab Hook. Satu gagasan per scene, 2–4 scene. Urut dari sebab ke akibat. | 5–10 dtk tiap scene |
+| Kunci (opsional) | Poin terpenting, layar penuh. Paling banyak 2 per video. | 3–6 dtk |
 | Payoff | Jawaban dalam satu sampai dua kalimat, diawali "Jadi …". | 5–7 dtk |
 | Cta | Satu pertanyaan lanjutan untuk komentar. Tidak menyatakan fakta baru. | 3–4 dtk |
+
+Format baru sejak 13 Nov 2026: tanpa tebakan keliru dan tanpa Setup/Twist (keduanya hanya di enam video lama). Satu ide per video, satu narator (Aldo) di luar layar, kalimat sekitar 12 kata, kata sehari-hari, menyapa "kamu".
 
 ## Kerangka cerita (storytelling, disepakati 27–28 Nov 2026)
 Aturan dan alasannya ada di `CLAUDE.md` bagian "Metodologi cerita"; ini cara menulisnya.
@@ -37,7 +38,7 @@ Aturan dan alasannya ada di `CLAUDE.md` bagian "Metodologi cerita"; ini cara men
 - **Hook di depan, kerangka sesudahnya**: kata "Dahulu" atau "Bayangkan" tidak boleh menjadi kalimat pertama.
 - **Payoff cerita** boleh tidak diawali "Jadi"; pada legenda vs sains, pakai dua kalimat sejajar ("Menurut legenda, … Menurut sains, …").
 - **Alasan follow di detik 20–25**: satu kalimat pendek yang menjanjikan lanjutan atau seri; pasang tag `@dipapantulis` kecil di sudut. Cta berupa pertanyaan tentang penonton ("Dongeng, atau ingatan?") ditambah "Follow untuk …".
-- **Kejujuran:** legenda diawali "konon", detail gelap dibuang (inti alur yang diminta Ganjar boleh disebut singkat, tanpa gambaran eksplisit); klaim yang belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut; tafsiran ("ingatan leluhur") hanya sebagai pertanyaan; skenario pengandaian tidak menambah fakta yang tidak ada di sumber.
+- **Kejujuran:** legenda diawali "konon", detail gelap dibuang (inti alur yang diminta Ganjar boleh disebut singkat, tanpa gambaran eksplisit); klaim yang belum pasti ditulis "diduga"; setiap angka dan klaim bersumber, dan sumber yang bertentangan ditulis sebagai perbedaan; tafsiran ("ingatan leluhur") hanya sebagai pertanyaan; skenario pengandaian tidak menambah fakta yang tidak ada di sumber.
 - **Sumber sekunder** (artikel, Wikipedia) dicek ke makalah atau lembaga aslinya sebelum produksi; sisanya "belum terverifikasi".
 - Tulis bagian "Kerangka cerita" di `script.md` (nama kerangka + satu baris pemetaan scene ke tahap cerita) dan catat di `README.md` video apa yang berbeda dari video sebelumnya, supaya hasil retensi bisa dibandingkan.
 
@@ -57,7 +58,7 @@ Visual yang tidak nyambung biasanya berasal dari brief yang kabur. Isi tabel "Br
 - **Pola:** `visual` (gambar atau objek beranimasi, bawaan) untuk Hook, Twist, Payoff, Cta; `karakter` hanya bila Ganjar meminta tokoh; untuk Setup dan Explain pilih satu pola per gagasan:
   `Bandingkan` (dua hal, A vs B), `Langkah` (urutan atau daftar alasan, 2–4 butir), `SebabAkibat` (satu sebab, satu akibat),
   `Sorot` (satu objek, bagian-bagiannya ditunjuk), `AngkaBesar` (satu angka mengejutkan). Paling banyak dua pola (dua fase) per scene.
-- **Tema Paper-cut 3D (bukan bawaan sejak 30 Nov 2026; hanya bila diminta):** judul strip (`Judul3D`) hanya untuk Hook (penuh di frame 1) dan Cta; kolom Judul untuk Explain, Kunci, dan Payoff diisi "–" (cukup caption atau teks keterangan kecil). pola penjelas versi kertas belum ada, jadi kolom Pola diisi `visual` atau deskripsi adegan (lapis, `Lembar`, `gunung`, `Pijar`, `Judul3D`). Brief menuliskan tangga warna per scene (`malam`/`senja`/`salju`), lapis dari belakang ke depan, gerak (`nyala`, `dolly`, `sumber`, geser) dan kata kunci → aksi. Objek yang belum ada ditandai `antre`; teks di dalam gambar hanya lewat `Judul3D` atau teks kapur. Aturan teknisnya di `CLAUDE.md` bagian "Paper-cut 3D".
+- **Tema Paper-cut 3D (dipilih Ganjar per video; seri Legenda vs Sains: tangga `hutan` hijau-emas = legenda, `sains` plum-oranye = sains):** judul strip (`Judul3D`) hanya untuk Hook (penuh di frame 1) dan Cta; kolom Judul untuk Explain, Kunci, dan Payoff diisi "–" (cukup caption atau teks keterangan kecil). pola penjelas versi kertas belum ada, jadi kolom Pola diisi `visual` atau deskripsi adegan (lapis, `Lembar`, `gunung`, `Pijar`, `Judul3D`). Brief menuliskan tangga warna per scene (`malam`/`senja`/`salju`), lapis dari belakang ke depan, gerak (`nyala`, `dolly`, `sumber`, geser) dan kata kunci → aksi. Objek yang belum ada ditandai `antre`; teks di dalam gambar hanya lewat `Judul3D` atau teks kapur. Aturan teknisnya di `CLAUDE.md` bagian "Paper-cut 3D".
 - **Tema Dark Chalk:** pola yang sama berlaku (varian kapur di `src/dark-chalk/pola`: `SebabAkibat`, `Koreksi`, `Sorot`, `Bandingkan`, `Langkah`, `Kunci`). Video boleh tanpa tokoh sama sekali; Hook, Twist, Payoff, dan Cta lalu ditulis sebagai gambar (objek, perbandingan, kartu koreksi), bukan reaksi pembawa. Brief tetap memakai kolom Pola, Objek utama, Label, dan Kata kunci → aksi.
 - **Penanda `Sorot`:** garis penunjuk dari `dari` ke `ke`; label otomatis di belakang pangkal garis. Di brief, tulis posisi label agar tidak dilewati garis atau gambar lain.
 - **Judul:** paling banyak 6 kata, menyatakan inti scene (bukan topik umum), satu kata disorot.
@@ -81,7 +82,7 @@ Setiap `script.md` punya bagian "Caption unggahan dan tag" (templat sudah ada di
 ## Daftar periksa sebelum minta persetujuan
 - [ ] Jawaban video bisa diucapkan dalam satu kalimat.
 - [ ] Kerangka cerita dipilih dan dicatat; Hook mendahului kerangka; ada alasan follow di detik 20–25.
-- [ ] Legenda diawali "konon"; klaim belum pasti ditulis "diduga"; angka yang berbeda antar sumber tidak disebut.
+- [ ] Legenda diawali "konon"; klaim belum pasti ditulis "diduga"; setiap angka dan klaim bersumber; sumber yang bertentangan ditulis sebagai perbedaan.
 - [ ] Tiap scene Explain hanya memuat satu gagasan.
 - [ ] Tidak ada kalimat lebih dari 15 kata.
 - [ ] Tiap istilah baru dijelaskan di kalimat yang sama.
