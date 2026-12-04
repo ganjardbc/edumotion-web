@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Membuat video edukasi vertikal baru (1080x1920, 30 fps) dengan struktur folder baku edumotion.
-//   node scripts/new-short.mjs <NamaPascalCase> "<Judul>" --topic <topik> --tema <kertas|dark-chalk|paper-cut|paper-cut-3d> [--cast jantung,bumi] [--voice aldo]
+//   node scripts/new-short.mjs <NamaPascalCase> "<Judul>" --topic <topik> --tema <dark-chalk|paper-cut-3d> [--cast jantung,bumi] [--voice aldo]
 //                              [--scenes Hook,Explain1,Explain2,Kunci,Payoff,Cta] [--no-register]
 // Format baku sejak 13 Nov 2026: Hook (satu pertanyaan 5W1H) -> Penjelasan -> Payoff -> Cta, tanpa tebak-tebakan.
 // Setup dan Twist tetap valid (video lama, atau bila Ganjar memintanya) lewat --scenes.
@@ -22,7 +22,7 @@ const opt = (name, fallback) => {
 const args = argv.filter((a, i) => !a.startsWith("--") && !VALUED.includes(argv[i - 1]));
 const [name, title] = args;
 
-const TEMAS = ["kertas", "dark-chalk", "paper-cut", "paper-cut-3d"];
+const TEMAS = ["dark-chalk", "paper-cut-3d"];
 const TOPICS = ["tubuh", "cuaca", "ilmu", "planet", "sejarah", "teknologi", "air", "alam", "ai"];
 const CAST = ["awan", "bumi", "jantung", "raka", "buku", "robo", "tetes", "claude", "ganjar", "hape", "komputer", "otak", "matahari", "baterai", "bulan", "atom", "petir", "api"];
 const VOICES = ["aldo", "zulfa", "jefri", "nilasari"];
@@ -38,7 +38,7 @@ const cast = opt("--cast", "").split(",").filter(Boolean);
 const voice = opt("--voice", "aldo");
 const scenes = opt("--scenes", "Hook,Explain1,Explain2,Payoff,Cta").split(",");
 
-if (!name || !title || !/^[A-Z][A-Za-z0-9]*$/.test(name)) fail('Pakai: node scripts/new-short.mjs <NamaPascalCase> "<Judul>" --topic <topik> --tema <kertas|dark-chalk|paper-cut|paper-cut-3d> [--cast jantung] [--voice aldo] [--scenes ...] [--no-register]');
+if (!name || !title || !/^[A-Z][A-Za-z0-9]*$/.test(name)) fail('Pakai: node scripts/new-short.mjs <NamaPascalCase> "<Judul>" --topic <topik> --tema <dark-chalk|paper-cut-3d> [--cast jantung] [--voice aldo] [--scenes ...] [--no-register]');
 if (name.startsWith("_")) fail("Nama tidak boleh diawali garis bawah.");
 if (!TEMAS.includes(tema)) fail(`--tema wajib dipilih: ${TEMAS.join(" atau ")}. Tidak ada bawaan; bila belum jelas, tanyakan ke Ganjar dulu.`);
 if (!TOPICS.includes(topic)) fail(`--topic wajib salah satu dari: ${TOPICS.join(", ")}`);
@@ -68,10 +68,10 @@ write("index.ts", fill(read("index.ts.tmpl")));
 write("voiceover.ts", fill(read("voiceover.ts.tmpl")));
 write("voiceover.json", '{ "lines": {} }\n');
 write("voiceover-files.ts", '// Dibuat otomatis oleh scripts/vo-process.py. Jangan diubah tangan.\n\nexport const VO_FILES: Readonly<Record<string, string>> = {};\n');
-// Kunci wajib memakai pola Kunci (check-videos); paper-cut belum punya pola Kunci, jadi memakai stub scene biasa.
+// Kunci wajib memakai pola Kunci (check-videos); paper-cut-3d belum punya pola Kunci, jadi memakai stub scene biasa.
 const sceneTmpl = (s) =>
-  /^Kunci\d*$/.test(s) && tema === "dark-chalk" ? "scene-kunci-dark-chalk.tsx.tmpl" : /^Kunci\d*$/.test(s) && tema === "kertas" ? "scene-kunci.tsx.tmpl" : null;
-for (const s of scenes) write(`views/${s}.tsx`, fill(read(sceneTmpl(s) ?? (tema === "dark-chalk" ? "scene-dark-chalk.tsx.tmpl" : tema === "paper-cut" ? "scene-paper-cut.tsx.tmpl" : tema === "paper-cut-3d" ? "scene-paper-cut-3d.tsx.tmpl" : "scene.tsx.tmpl")), { __SCENE__: s, __SEGMENT__: segmentOf(s) }));
+  /^Kunci\d*$/.test(s) && tema === "dark-chalk" ? "scene-kunci-dark-chalk.tsx.tmpl" : null;
+for (const s of scenes) write(`views/${s}.tsx`, fill(read(sceneTmpl(s) ?? (tema === "paper-cut-3d" ? "scene-paper-cut-3d.tsx.tmpl" : "scene-dark-chalk.tsx.tmpl")), { __SCENE__: s, __SEGMENT__: segmentOf(s) }));
 write(
   "views/index.ts",
   [

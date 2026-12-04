@@ -11,7 +11,6 @@ import { PAPAN_AWAN, PapanAwan } from "./dark-chalk/PapanAwan";
 import { DARK_CHALK_GANJAR, PapanGanjar } from "./dark-chalk/PapanGanjar";
 import { DARK_CHALK_GARIS, PapanGanjarGaris } from "./dark-chalk/PapanGanjarGaris";
 import { TEKSTUR, TeksturPapan } from "./dark-chalk/TeksturPapan";
-import { PAPER_CUT_DEMO, PaperCutDemo } from "./paper-cut/PaperCutDemo";
 import { PAPER_CUT_3D_DEMO, PaperCut3DDemo } from "./paper-cut/three/PaperCut3DDemo";
 import { EXPLAINERS_DEMO, EXPLAINERS_DEMO_DURATION, ExplainersDemo } from "./explainers/ExplainersDemo";
 import { THUMBNAIL_DEMO, ThumbnailDemo } from "./explainers/ThumbnailDemo";
@@ -57,7 +56,6 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
 
     <Folder name="Paper-Cut">
-      <Composition {...spek(PAPER_CUT_DEMO, PAPER_CUT_DEMO.durationInFrames)} component={PaperCutDemo} />
       <Composition {...spek(PAPER_CUT_3D_DEMO, PAPER_CUT_3D_DEMO.durationInFrames)} component={PaperCut3DDemo} />
     </Folder>
 

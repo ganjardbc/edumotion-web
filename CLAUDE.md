@@ -3,7 +3,7 @@
 Proyek Remotion untuk akun animasi edukasi `@dipapantulis` (Instagram, TikTok, YouTube): video pendek vertikal 30–120 detik, **satu narator**, **pendekatan cerita**. Proyek masih lokal. Ringkasan untuk agent lain: [AGENTS.md](AGENTS.md). Skill proyek ada di `.agents/skills/` (`.claude/skills/` hanya symlink): `edumotion-video`, `edumotion-naskah`, `edumotion-vo`.
 
 Rujukan lanjutan (baca bila perlu, tidak wajib tiap sesi):
-- [docs/tema.md](docs/tema.md): rincian pustaka Dark Chalk, kertas berpetak (stickman), paper-cut SVG dan 3D, design system Tako, riwayat arah visual.
+- [docs/tema.md](docs/tema.md): rincian pustaka Dark Chalk, paper-cut 3D, design system Tako (props lama), riwayat arah visual.
 - [docs/akun.md](docs/akun.md): audiens, posisi, identitas akun (bio, nama tampilan), data Instagram, catatan platform.
 - Status tiap video: `src/videos/<Nama>/README.md` bagian "Status". Jangan menulis status per video di sini.
 
@@ -56,16 +56,15 @@ Penonton paling banyak hilang di detik 1–6, dan follow serta interaksi hampir 
 - **Objek (props):** registry `antre` → `draf` → `disetujui`; hanya Ganjar yang menyetujui.
 - **Gerbang storyboard:** setelah `views/` ditulis, render `npx remotion still src/index.ts <Nama>-Storyboard out/<Nama>-storyboard.png`, lihat, perbaiki, lalu minta persetujuan Ganjar.
 
-## Tiga gaya visual
+## Dua gaya visual
 **Gaya dipilih Ganjar per video, tanpa bawaan. Bila belum disebut, tanyakan; jangan berasumsi.** Pakai ulang pustaka yang ada; jangan membuat tema baru. Rincian di [docs/tema.md](docs/tema.md).
 
 | Gaya | `--tema` | Ciri | Pustaka |
 |---|---|---|---|
 | **Dark Chalk** | `dark-chalk` | papan hijau tanpa bingkai, kapur putih, aksen emas, gerak patah-patah (`patah(frame)`) | `src/dark-chalk/` (+ README) |
-| **Kertas berpetak** | `kertas` | kertas putih berpetak tinta topik, pola penjelas, stickman bila diminta | `src/explainers/pola`, `EduBackdrop` |
 | **Paper-cut 3D** | `paper-cut-3d` | kotak lampu kertas potong (WebGL). Seri **Legenda vs Sains**: tangga `hutan` (hijau-emas) = legenda, `sains` (plum-oranye) = sains, tokoh siluet kertas, penanda papan tulis | `src/paper-cut/three/`, `TANGGA` |
 
-- `paper-cut` (SVG) adalah varian ringan paper-cut 3D. Untuk paper-cut: tanpa bayangan pada asset baru (`bayang={false}` / `tanpaBayangan`), judul besar hanya di Hook dan Cta, satu `<Kotak3D>` per scene.
+- Untuk `paper-cut-3d`: tanpa bayangan pada asset baru (`tanpaBayangan`), judul besar hanya di Hook dan Cta, satu `<Kotak3D>` per scene.
 - Dark Chalk: view hanya menggambar isi (papan, filter kapur, caption dari `ShortEdu`); warna dari `KAPUR`.
 - Design system "datar, imut, 3 nada" (`design-system/`) hanya untuk gaya Tako dan props lama (`src/props/`).
 
@@ -73,7 +72,7 @@ Penonton paling banyak hilang di detik 1–6, dan follow serta interaksi hampir 
 Buat video hanya lewat skrip (juga saat diminta lewat `/remotion-create`); jangan menulis komposisi di `Root.tsx` atau menyalin video lain:
 
 ```bash
-npm run video:new -- <NamaPascalCase> "<Judul>" --topic <tubuh|cuaca|ilmu|planet|sejarah|teknologi|air|alam|ai> --tema <dark-chalk|kertas|paper-cut-3d|paper-cut> --voice aldo [--cast <id,id>] [--scenes Hook,Explain1,Explain2,Kunci,Payoff,Cta]
+npm run video:new -- <NamaPascalCase> "<Judul>" --topic <tubuh|cuaca|ilmu|planet|sejarah|teknologi|air|alam|ai> --tema <dark-chalk|paper-cut-3d> --voice aldo [--cast <id,id>] [--scenes Hook,Explain1,Explain2,Kunci,Payoff,Cta]
 ```
 
 ```
@@ -97,7 +96,7 @@ src/videos/<Nama>/
 ## Peta kode
 - `src/videos/_shared/`: `ShortEdu` (cangkang), types, timing, voices, voiceover, Animatic, Storyboard.
 - `src/explainers/` dan `src/explainers/pola/`: Caption, HookText, EndCard, dll.; pola penjelas. Demo: `ExplainersDemo`.
-- `src/dark-chalk/`, `src/paper-cut/` (+ `three/`): pustaka tema (lihat docs/tema.md).
+- `src/dark-chalk/`, `src/paper-cut/three/`: pustaka tema (lihat docs/tema.md).
 - `src/props/`: objek SVG berkontrak (`PropFrame`), tercatat di `design-system/edumotion-design-system/props/registry.md`, dicek `lint-props`.
 - `src/characters/`: Tako, 18 cast (`<CastCharacter id=... />`), stickman Ganjar (`Pembawa`). Tako tidak tampil di video.
 - `src/assets/`: backdrops, camera, sfx (`Scene.sfx` di `scenes.ts`), effects. `src/themes/topics.ts`: `TOPIC_COLORS`.

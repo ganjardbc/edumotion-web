@@ -8,7 +8,7 @@ Naskah adalah sumber kebenaran video. Kode (`scenes.ts`, `views/`) mengikuti nas
 Aturan konsep ada di `CLAUDE.md` bagian "Format video"; skill ini menjelaskan cara menulisnya.
 
 ## Urutan kerja
-0. **Tema dan karakter.** Tidak ada tema bawaan (sejak 4 Des 2026): Ganjar memilih per video antara Dark Chalk, kertas berpetak, atau paper-cut 3D. Bila belum disebut, tanyakan dulu; jangan berasumsi. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
+0. **Tema dan karakter.** Tidak ada tema bawaan (sejak 4 Des 2026): Ganjar memilih per video antara Dark Chalk atau paper-cut 3D. Bila belum disebut, tanyakan dulu; jangan berasumsi. Karakter di layar bukan bawaan: tulis brief tanpa tokoh kecuali Ganjar memintanya.
 0b. **Kerangka cerita.** Pilih satu menurut jenis topik (tabel "Kerangka cerita" di bawah), sebutkan di `script.md`, dan usulkan ke Ganjar bersama naskah.
 1. **Satu pertanyaan sehari-hari.** Tulis dulu satu kalimat jawaban (calon Payoff). Bila jawabannya butuh lebih dari satu kalimat pendek, topiknya terlalu lebar; persempit.
 2. **Kumpulkan fakta dan sumber dulu**, baru menulis. Tiap klaim angka atau sebab-akibat harus punya sumber di bagian "Fakta dan sumber". Yang belum bersumber ditandai "belum terverifikasi", jangan disamarkan.
@@ -69,7 +69,7 @@ Visual yang tidak nyambung biasanya berasal dari brief yang kabur. Isi tabel "Br
 - **Uji nyambung:** baca narasi scene sambil membayangkan layar. Bila ada kalimat tanpa visual, atau visual tanpa kalimat, ubah salah satunya.
 - **Kunci:** pilih paling banyak 2 poin terpenting video untuk frame layar penuh tanpa karakter (scene `Kunci` tersendiri), biasanya kalimat "Itu sebabnya …" atau inti Payoff. Pisahkan kalimat kuncinya menjadi baris tersendiri di naskah, lalu tulis judul (≤6 kata, satu kata disorot), gambar besar (nama prop + apa yang beranimasi, mis. Termometer naik), keterangan pendek, dan warna latar bila perlu (mis. merah untuk panas).
 - **Pembawa (hanya bila Ganjar meminta tokoh):** untuk scene `karakter`, tulis ekspresi + gestur stickman yang sesuai makna kalimat (mis. kaget + menyerah di Twist, senang + tunjuk saat jawaban muncul). Variasikan antar scene.
-- Latar kertas berpetak; SFX paling banyak satu per scene dan empat per video, hanya di Hook, Twist, Payoff, atau satu momen tematik.
+- SFX paling banyak satu per scene dan empat per video, hanya di Hook, Twist, Payoff, atau satu momen tematik.
 
 ## Caption unggahan dan tag (wajib, tiap video)
 Setiap `script.md` punya bagian "Caption unggahan dan tag" (templat sudah ada di `video:new`). Tulis langsung bersama naskah, jangan menunggu diminta; contoh terbaru: `src/videos/PesawatTerbang/script.md`.

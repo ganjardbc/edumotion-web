@@ -9,7 +9,7 @@ Konteks untuk agent AI apa pun (Claude Code, Codex, Pi, Antigravity, Cursor, dll
 | Butuh | Baca |
 |---|---|
 | Format, cerita, fakta, struktur video, VO, cara bekerja | [CLAUDE.md](CLAUDE.md) |
-| Rincian tema (Dark Chalk, kertas, paper-cut) | [docs/tema.md](docs/tema.md), `src/dark-chalk/README.md` |
+| Rincian tema (Dark Chalk, paper-cut 3D) | [docs/tema.md](docs/tema.md), `src/dark-chalk/README.md` |
 | Akun, audiens, bio, data | [docs/akun.md](docs/akun.md) |
 | Status tiap video | `src/videos/<Nama>/README.md` bagian "Status" |
 | Props dan registry | `design-system/edumotion-design-system/props/` |
