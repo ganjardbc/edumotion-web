@@ -16,5 +16,8 @@ Kenapa jantung tidak pernah capek?
 - [ ] Ditinjau di Remotion Studio dengan panduan safe zone
 - [ ] Render akhir
 
+## Catatan
+- Klaim jalur darah sendiri (arteri koroner) belum bersumber; verifikasi di `script.md` sebelum tayang.
+
 ## Render
 `npx remotion render src/index.ts JantungTidakCapek out/JantungTidakCapek.mp4`

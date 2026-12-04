@@ -12,7 +12,7 @@ Bagaimana Rel Kereta Dipasang?
 - [ ] Naskah disetujui Ganjar
 - [ ] Objek (`props`) yang dibutuhkan sudah ada atau dicatat `antre` di design-system/edumotion-design-system/props/registry.md
 - [ ] Scene visual selesai (views/)
-- [ ] Voice over dibuat (`node scripts/vo-generate.mjs --video RelKeretaDipasang`, setelah persetujuan Ganjar)
+- [x] Voice over dibuat (8 baris, cocok dengan naskah; dicek 4 Des 2026)
 - [ ] Ditinjau di Remotion Studio dengan panduan safe zone
 - [ ] Render akhir
 
