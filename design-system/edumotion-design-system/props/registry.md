@@ -79,3 +79,8 @@ Status:
 | MolekulUap | air | netral | kit video | `progress` (uap bergerak ke dinding) | antre |
 | TetesEmbun | air | netral | kit video | `pop` (tetes muncul) | antre |
 | DaunEmbun | air | netral | kit video | tidak ada | antre |
+| Gunung | umum | netral | kit video | tidak ada | antre |
+| Pantai | umum | netral | kit video | tidak ada | antre |
+| CerekAir | umum | netral | kit video | `boil` (menggelegak) | antre |
+| PanahTekanan | umum | netral | kit video | `progress` (panjang panah) | antre |
+| PanciPresto | umum | netral | kit video | tidak ada | antre |
