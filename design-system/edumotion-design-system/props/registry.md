@@ -75,3 +75,7 @@ Status:
 | RakFreezer | air | netral | kit video | tidak ada | draf |
 | KristalEs | air | netral | kit video | `tumbuh` | draf |
 | TermometerAir | air | netral | kit video | `level` (indikator suhu) | draf |
+| GelasDingin | air | netral | kit video | `progress` (embun muncul) | antre |
+| MolekulUap | air | netral | kit video | `progress` (uap bergerak ke dinding) | antre |
+| TetesEmbun | air | netral | kit video | `pop` (tetes muncul) | antre |
+| DaunEmbun | air | netral | kit video | tidak ada | antre |
