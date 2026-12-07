@@ -29,6 +29,7 @@ import { VIDEO as KapalBesiMengapung } from "./KapalBesiMengapung";
 import { VIDEO as AirPanasBekuCepat } from "./AirPanasBekuCepat";
 import { VIDEO as GelasBerembun } from "./GelasBerembun";
 import { VIDEO as TitikDidihGunung } from "./TitikDidihGunung";
+import { VIDEO as GaramEs } from "./GaramEs";
 // @videos:imports
 
 import type { VideoEntry } from "./_shared/video";
@@ -64,5 +65,6 @@ export const VIDEOS: ReadonlyArray<VideoEntry> = [
   AirPanasBekuCepat,
   GelasBerembun,
   TitikDidihGunung,
+  GaramEs,
   // @videos:list
 ];

@@ -84,3 +84,6 @@ Status:
 | CerekAir | umum | netral | kit video | `boil` (menggelegak) | antre |
 | PanahTekanan | umum | netral | kit video | `progress` (panjang panah) | antre |
 | PanciPresto | umum | netral | kit video | tidak ada | antre |
+| BalokEs | air | netral | kit video | `melt` (mengecil) | antre |
+| Garam | umum | netral | kit video | `sprinkle` (butiran jatuh) | antre |
+| MangkukEsKrim | umum | netral | kit video | tidak ada | antre |
