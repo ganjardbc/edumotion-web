@@ -93,3 +93,5 @@ Status:
 | BolaBumi | planet | netral | kit video | tidak ada | antre |
 | KepingSalju | cuaca | netral | kit video | tidak ada | antre |
 | DaunEmbunEs | alam | netral | kit video | tidak ada | antre |
+| TanahKering | alam | netral | kit video | tidak ada | antre |
+| OtakMemori | tubuh | netral | kit video | tidak ada | antre |
