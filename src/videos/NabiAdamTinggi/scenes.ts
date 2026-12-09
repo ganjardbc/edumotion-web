@@ -2,21 +2,20 @@ import type { Scene, VideoMeta } from "../_shared/types";
 
 export const META: VideoMeta = {
   id: "NabiAdamTinggi",
-  title: "Berapa Tinggi Nabi Adam?",
+  title: "Berapa tinggi Nabi Adam sebenarnya?",
   topic: "sejarah",
   cast: [],
   fps: 30,
 };
 
 // Urutan scene = urutan tayang. `dur` perkiraan detik sebelum audio dibuat.
-// Semua baris dibawakan narator; visual kapur tidak menggambarkan Nabi Adam.
+// Semua baris dibawakan narator; hanya Hook yang menampilkan perbandingan siluet manusia (permintaan Ganjar).
 export const BASE_SCENES: ReadonlyArray<Scene> = [
-  { id: "Hook", segment: "hook", lines: [{ who: "narator", text: "Enam puluh hasta. Setinggi apa itu?", dur: 3 }], sfx: [{ sfx: "pop", at: 0, volume: 0.4 }] },
-  { id: "Setup", segment: "setup", lines: [{ who: "narator", text: "Banyak orang langsung mengubahnya menjadi angka meter.", dur: 4 }] },
-  { id: "Twist", segment: "twist", lines: [{ who: "narator", text: "Tapi hadisnya menyebut hasta, bukan meter.", dur: 4 }], sfx: [{ sfx: "wrong", at: 0.3, volume: 0.4 }] },
-  { id: "Explain1", segment: "explain", lines: [{ who: "narator", text: "Dalam Sahih al-Bukhari, tinggi Adam disebut enam puluh hasta. Sahih Muslim juga menyebut ukuran yang sama.", dur: 7 }] },
-  { id: "Explain2", segment: "explain", lines: [{ who: "narator", text: "Hasta adalah ukuran panjang dari siku sampai ujung jari. Panjangnya bisa berbeda menurut ukuran yang dipakai.", dur: 7 }] },
-  { id: "Kunci", segment: "explain", lines: [{ who: "narator", text: "Jadi, angka paling langsung dari hadis adalah enam puluh hasta.", dur: 5 }] },
-  { id: "Payoff", segment: "payoff", lines: [{ who: "narator", text: "Kalau dikira-kira menjadi meter, hasilnya sekitar tiga puluh meter—bergantung ukuran hasta.", dur: 6 }], sfx: [{ sfx: "tada", at: 0.1, volume: 0.4 }] },
-  { id: "Cta", segment: "cta", lines: [{ who: "narator", text: "Menurutmu, benda apa yang tingginya mendekati itu?", dur: 4 }] },
+  { id: "Hook", segment: "hook", lines: [{ who: "narator", text: "Berapa tinggi Nabi Adam sebenarnya?", dur: 3 }], sfx: [{ sfx: "pop", at: 0, volume: 0.4 }] },
+  { id: "Explain1", segment: "explain", lines: [{ who: "narator", text: "Di hadis Bukhari dan Muslim, tinggi Nabi Adam disebut enam puluh hasta. Satu hasta adalah jarak dari siku sampai ujung jari.", dur: 8 }] },
+  { id: "Explain2", segment: "explain", lines: [{ who: "narator", text: "Tapi ukuran hasta berbeda-beda, sekitar empat puluh enam sampai enam puluh lima senti. Jadi enam puluh hasta kira-kira dua puluh delapan sampai tiga puluh sembilan meter.", dur: 8 }] },
+  { id: "Explain3", segment: "explain", lines: [{ who: "narator", text: "Di sisi lain, catatan fosil belum menemukan manusia puluhan meter. Ulama seperti Ibnu Hajar menafsirkan tinggi itu menyusut bertahap, atau terjadi di surga. Suka bahas sejarah dan sains seperti ini? Follow dulu, ya.", dur: 8 }] },
+  { id: "Kunci", segment: "explain", lines: [{ who: "narator", text: "Jadi, yang pasti disebut hadis adalah enam puluh hasta, bukan angka meter.", dur: 5 }] },
+  { id: "Payoff", segment: "payoff", lines: [{ who: "narator", text: "Perkiraannya sekitar dua puluh delapan sampai tiga puluh sembilan meter. Tinggi itu setara gedung sembilan sampai dua belas lantai.", dur: 7 }], sfx: [{ sfx: "tada", at: 0.1, volume: 0.4 }] },
+  { id: "Cta", segment: "cta", lines: [{ who: "narator", text: "Menurutmu, benda apa yang tingginya mendekati itu? Tulis di komentar.", dur: 4 }] },
 ];
