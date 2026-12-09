@@ -87,3 +87,6 @@ Status:
 | BalokEs | air | netral | kit video | `melt` (mengecil) | antre |
 | Garam | umum | netral | kit video | `sprinkle` (butiran jatuh) | antre |
 | MangkukEsKrim | umum | netral | kit video | tidak ada | antre |
+| Microwave | teknologi | netral | kit video | tidak ada | antre |
+| PanciKompor | umum | netral | kit video | `boil` | antre |
+| Sendok | umum | netral | kit video | tidak ada | antre |
