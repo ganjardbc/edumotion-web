@@ -31,6 +31,7 @@ import { VIDEO as GelasBerembun } from "./GelasBerembun";
 import { VIDEO as TitikDidihGunung } from "./TitikDidihGunung";
 import { VIDEO as GaramEs } from "./GaramEs";
 import { VIDEO as AirMicrowaveMeledak } from "./AirMicrowaveMeledak";
+import { VIDEO as IndonesiaTidakSalju } from "./IndonesiaTidakSalju";
 // @videos:imports
 
 import type { VideoEntry } from "./_shared/video";
@@ -68,5 +69,6 @@ export const VIDEOS: ReadonlyArray<VideoEntry> = [
   TitikDidihGunung,
   GaramEs,
   AirMicrowaveMeledak,
+  IndonesiaTidakSalju,
   // @videos:list
 ];

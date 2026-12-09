@@ -90,3 +90,6 @@ Status:
 | Microwave | teknologi | netral | kit video | tidak ada | antre |
 | PanciKompor | umum | netral | kit video | `boil` | antre |
 | Sendok | umum | netral | kit video | tidak ada | antre |
+| BolaBumi | planet | netral | kit video | tidak ada | antre |
+| KepingSalju | cuaca | netral | kit video | tidak ada | antre |
+| DaunEmbunEs | alam | netral | kit video | tidak ada | antre |
